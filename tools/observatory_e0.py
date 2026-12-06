@@ -165,8 +165,9 @@ def _eval_kind(claim, facts):
     need = COVERAGE_NEEDS.get(claim["kind"], ())
     cov = facts.get("coverage") if isinstance(facts.get("coverage"), dict) else {}
     partial = [n for n in need if not (isinstance(cov.get(n), dict) and cov[n].get("complete") is True)]
-    if partial and RANK[status] < RANK["AMBER"]:
-        status = "AMBER"
+    if partial:
+        if RANK[status] < RANK["AMBER"]:
+            status = "AMBER"
         summary += " [PARTIAL: coverage incomplete or unrecorded for " + ",".join(partial) + "]"
     return status, summary, hold, value
 
@@ -734,7 +735,8 @@ def run_update(facts_path, claims_path, publish_dir, work_dir, event=None, now="
         result["idempotency_key"] = key
         if isinstance(prior, dict) and prior.get("idempotency_key") == key:
             result.update(outcome="NOOP", reason="duplicate: source SHA + input hash already processed")
-            observatory_status.write_status(publish_dir, work_dir, "UNCHANGED", "NONE", now, observed_at=facts.get("observed_at"))
+            observatory_status.write_status(publish_dir, publish_dir if mode == "publish" else work_dir, "UNCHANGED", "NONE", now,
+                                            observed_at=facts.get("observed_at"))
             return result
         model = build_model(facts, claims_doc, prior, event_type, now=now)
         validate_model(model)
@@ -750,7 +752,8 @@ def run_update(facts_path, claims_path, publish_dir, work_dir, event=None, now="
             _write(os.path.join(work_dir, name), text)
         if isinstance(prior, dict) and prior.get("content_hash") == chash:
             result.update(outcome="UNCHANGED", reason="regenerated content identical (timestamps excluded); no commit needed")
-            observatory_status.write_status(publish_dir, work_dir, "UNCHANGED", "NONE", now, observed_at=facts.get("observed_at"))
+            observatory_status.write_status(publish_dir, publish_dir if mode == "publish" else work_dir, "UNCHANGED", "NONE", now,
+                                            observed_at=facts.get("observed_at"))
             return result
         result.update(outcome="CHANGED", reason="content changed")
         if mode == "publish":

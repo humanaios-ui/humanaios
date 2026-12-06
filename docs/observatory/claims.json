@@ -377,7 +377,7 @@
       "bind": {
         "literal": 976
       },
-      "group": "tracked-file-count",
+      "group": "census-pinned-count",
       "ceiling": "BLUE",
       "class": "DOCUMENTED",
       "method": "none",

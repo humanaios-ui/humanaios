@@ -150,8 +150,19 @@ class TestClaimResponses(Base):
         f.pop("head_check")
         self.assertEqual(O.compute_freshness(f)["status"], "UNKNOWN")
 
+    def test_census_count_reconciled_not_conflicting(self):
+        by = self.base["by_id"]
+        self.assertEqual(by["census-doc"]["value"], by["count-at-census-rev"]["value"])
+        self.assertEqual(by["census-drift"]["value"], 6)
+        self.assertEqual(by["census-doc"]["value"] + by["census-drift"]["value"], by["count-tracked"]["value"])
+        self.assertIsNone(by["census-doc"]["conflict"])
+
     def test_conflicting_evidence_preserved_as_hold(self):
-        m = self.base
+        claims = copy.deepcopy(self.claims)
+        for c in claims["claims"]:
+            if c["id"] == "count-tracked":
+                c["group"] = "census-pinned-count"  # incompatible cohorts forced into one group
+        m = model(self.facts, claims)
         a, b = m["by_id"]["census-doc"], m["by_id"]["count-tracked"]
         self.assertNotEqual(a["value"], b["value"])
         self.assertTrue(a["conflict"] and b["conflict"])
@@ -402,7 +413,7 @@ class TestPipelineGuards(Base):
         dec = {c["id"]: c["decision"] for c in m["claims"]}
         self.assertEqual(dec["res-api"], "REUSE")
         self.assertEqual(dec["ci-docctl"], "RECOMPUTE")
-        self.assertEqual(dec["census-doc"], "HOLD")
+        self.assertEqual(dec["census-doc"], "REUSE")
         f = copy.deepcopy(self.facts)
         f["paths_present"][self.claims["claims"][4]["bind"]["path"]] = False
         m2 = O.build_model(f, self.claims, prior, "ci_completed")
@@ -456,7 +467,7 @@ class TestPipelineGuards(Base):
     def test_status_indicator_is_independent_of_generator(self):
         pub = self.d("pub")
         st = S.write_status(pub, pub, "FAILED", "COLLECTION_ERROR", NOW, "no manifest")
-        self.assertEqual(st["state"], "STALE_LAST_VALID")
+        self.assertEqual(st["state"], "UNKNOWN")  # no valid snapshot: absence is UNKNOWN, never CURRENT
         self.assertEqual(st["last_valid_source_sha"], "UNKNOWN")
         src = open(os.path.join(ROOT, "tools", "observatory_status.py"), encoding="utf-8").read()
         self.assertNotRegex(src, r"(?m)^\s*(import|from)\s+observatory_e0")
@@ -478,21 +489,22 @@ class TestWorkflow(unittest.TestCase):
         self.assertIsNone(re.search(r"(?m)^\s*schedule:", self.active))
         self.assertRegex(self.text, r"(?m)^\s*#\s*schedule:.*REQUIRES EXPLICIT AUTHORIZATION")
 
-    def test_jobs_gated_by_variable(self):
+    def test_jobs_gated_by_variables(self):
         jobs = re.split(r"(?m)^  (?=[a-z_]+:\n)", self.active.split("\njobs:\n", 1)[1])
         gated = [j for j in jobs if re.search(r"(?m)^    if:", j)]
         self.assertEqual(len(gated), 2)
         for j in gated:
-            self.assertIn("vars.OBSERVATORY_ENABLED == 'true'", j)
-        self.assertNotIn("vars.OBSERVATORY_ENABLED == 'true'", "")  # variable is unset by default (not defined here)
-        self.assertNotRegex(self.active, r"OBSERVATORY_ENABLED:\s*['\"]?true")
+            self.assertIn("vars.OBSERVATORY_DRYRUN_ENABLED == 'true'", j)
+            self.assertIn("vars.OBSERVATORY_EVENTS_ENABLED == 'true'", j)
+        self.assertNotRegex(self.active, r"OBSERVATORY_\w+:\s*['\"]?true")  # no gate is defined here
 
     def test_no_write_permissions_or_secrets_or_publish_step(self):
         self.assertNotRegex(self.active, r":\s*write\b")
         self.assertNotIn("secrets.", self.active)
         self.assertNotRegex(self.active, r"git (commit|push)")
         self.assertNotIn("--mode publish", self.active)
-        self.assertNotIn("OBSERVATORY_PUBLISH", self.active)
+        self.assertNotIn("OBSERVATORY_PUBLISH", self.active)  # publication gate appears only in the commented block
+        self.assertNotIn("environment:", self.active)
         self.assertRegex(self.active, r"(?m)^permissions:\n  contents: read\n")
 
     def test_dispatch_is_dry_run_only(self):
@@ -515,8 +527,8 @@ class TestWorkflow(unittest.TestCase):
         self.assertNotIn(O.WORKFLOW_NAME, re.search(r"workflows:\n((?:\s+- .*\n)+)", self.active).group(1))
 
     def test_status_job_runs_always_and_is_separate(self):
-        self.assertRegex(self.active, r"(?m)^  status:\n(?:.*\n)*?    if: always\(\)")
-        self.assertIn("tools/observatory_status.py", self.active)
+        self.assertRegex(self.active, r"(?m)^  status:\n(?:.*\n)*?    if: >-\n      always\(\)")
+        self.assertIn("tools/observatory_ci.py status", self.active)
 
     def test_event_triggers_present(self):
         for t in ("workflow_dispatch:", "push:", "pull_request:", "workflow_run:", "issues:", "pull_request_review:"):
@@ -532,7 +544,8 @@ class TestWorkflow(unittest.TestCase):
         self.assertNotIn("schedule", triggers)
         self.assertEqual(doc["permissions"], {"contents": "read"})
         for job in doc["jobs"].values():
-            self.assertIn("OBSERVATORY_ENABLED", job["if"])
+            self.assertIn("OBSERVATORY_DRYRUN_ENABLED", job["if"])
+            self.assertIn("OBSERVATORY_EVENTS_ENABLED", job["if"])
             self.assertNotIn("write", json.dumps(job.get("permissions", {})))
 
 

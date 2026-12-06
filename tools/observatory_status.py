@@ -130,7 +130,7 @@ def render_status_svg(status):
                  '<polyline points="14,23 20,29 31,15" fill="none" stroke="#1b6b34" stroke-width="4"/>')
         fill, stroke, dash = "#f1faf3", "#1b6b34", ""
     line1 = f"Observatory freshness: {label}"
-    line2 = f"last valid source {status['last_valid_source_sha'][:12]} observed {status['last_valid_observed_at']}"
+    line2 = f"source {status['last_valid_source_sha'][:12]} observed {status['last_valid_observed_at']}; valid until {status['valid_until']}"
     if bad and status["failure_class"] != "NONE":
         line3 = f"failure class {status['failure_class']} - {status['failure_reason']}"
     elif bad:
