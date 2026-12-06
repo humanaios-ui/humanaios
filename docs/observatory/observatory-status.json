@@ -1,0 +1,12 @@
+{
+  "authority_effect": "NONE",
+  "failure_class": "NONE",
+  "failure_reason": "",
+  "last_run_at": "2026-12-06T22:30:00Z",
+  "last_run_outcome": "OK",
+  "last_valid_observed_at": "2026-12-06T22:02:01Z",
+  "last_valid_source_sha": "dd957c040a138535e9973114d134a83e386410ac",
+  "note": "Snapshot files are never modified by this indicator. UNKNOWN means the last manifest could not be read.",
+  "schema": "observatory-status/1",
+  "state": "CURRENT"
+}

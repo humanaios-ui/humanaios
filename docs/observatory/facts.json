@@ -1,0 +1,609 @@
+{
+  "authoring_measurements": {
+    "actionlint": "v1.7.7 reported no findings on observatory-update.yml",
+    "claim_evaluation_ms_median_of_20": 0.1,
+    "existing_repo_tests": "unchanged; not modified by this work",
+    "full_regeneration_ms_median_of_20": 3.0,
+    "human_review_burden": "6 code/doc files plus 1 workflow plus 3 data/generated outputs; about 2,400 lines of code, tests, workflow and docs to review (wc -l); decisions needed: 1 (enable) plus optional schedule/publish/README",
+    "mutation_checks": "5 of 5 deliberate generator mutations (CI head check, own-output guard, CI failure, stale demotion after test strengthening, first attempt not discriminating) were caught; 1 initial test was too weak and was strengthened",
+    "render_ms_median_of_20": 2.0,
+    "selective_vs_full": "selective evaluation saves about 0.1 ms of 3.0 ms; full deterministic regeneration chosen, no cache built",
+    "stale_detection_fixtures": "6 of 6 stale/freshness fixtures classified as expected (head mismatch, outdated revision, own-output advance, missing head info, CI sha mismatch, no CI)",
+    "test_suite": "51 tests in tests/test_observatory_e0.py, 51 passed, 0 failed (python3 -m unittest, one local run)"
+  },
+  "authorizations": {
+    "deployment": {
+      "state": "NOT_GRANTED_IN_EVIDENCE"
+    },
+    "observatory_automation": {
+      "state": "NOT_GRANTED_IN_EVIDENCE"
+    },
+    "readme_publication": {
+      "state": "NOT_GRANTED_IN_EVIDENCE"
+    }
+  },
+  "ci_runs": [
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-06T15:03:00Z",
+      "event": "schedule",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47664494455,
+      "name": "Mesh-Sync-Batch \u2014 Decision Dispatch (CNS)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-06T05:22:49Z",
+      "event": "schedule",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47612789050,
+      "name": "Mesh-Sync-Batch \u2014 Decision Dispatch (CNS)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-05T23:43:29Z",
+      "event": "schedule",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47583944971,
+      "name": "Mesh-Sync-Batch \u2014 Decision Dispatch (CNS)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-05T17:40:34Z",
+      "event": "schedule",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47549213437,
+      "name": "Mesh-Sync-Batch \u2014 Decision Dispatch (CNS)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-05T08:42:10Z",
+      "event": "schedule",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47500451373,
+      "name": "Mesh-Sync-Batch \u2014 Decision Dispatch (CNS)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-05T00:30:18Z",
+      "event": "schedule",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47454837912,
+      "name": "Mesh-Sync-Batch \u2014 Decision Dispatch (CNS)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-04T22:50:32Z",
+      "event": "dynamic",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47441720568,
+      "name": "Scheduled",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-04T17:39:10Z",
+      "event": "schedule",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47389289552,
+      "name": "Mesh-Sync-Batch \u2014 Decision Dispatch (CNS)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-04T08:50:47Z",
+      "event": "schedule",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47301094003,
+      "name": "Mesh-Sync-Batch \u2014 Decision Dispatch (CNS)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-03T15:31:55Z",
+      "event": "schedule",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47139661359,
+      "name": "Mesh-Sync-Batch \u2014 Decision Dispatch (CNS)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-03T07:39:06Z",
+      "event": "dynamic",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47059673889,
+      "name": "npm_and_yarn in /telemetry-platform/frontend for terser - Update #1751308228",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-03T07:39:05Z",
+      "event": "dynamic",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47059671918,
+      "name": "npm_and_yarn in /telemetry-platform/frontend for ws - Update #1751308226",
+      "status": "completed"
+    },
+    {
+      "conclusion": "failure",
+      "created_at": "2026-12-03T07:39:05Z",
+      "event": "dynamic",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47059672798,
+      "name": "npm_and_yarn in /telemetry-platform for tar - Update #1751308235",
+      "status": "completed"
+    },
+    {
+      "conclusion": "failure",
+      "created_at": "2026-12-03T07:39:04Z",
+      "event": "dynamic",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47059671007,
+      "name": "npm_and_yarn in /telemetry-platform for minimatch - Update #1751308181",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-03T07:39:04Z",
+      "event": "dynamic",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47059671015,
+      "name": "npm_and_yarn in /telemetry-platform/frontend for node-forge - Update #1751308198",
+      "status": "completed"
+    },
+    {
+      "conclusion": "failure",
+      "created_at": "2026-12-03T07:39:04Z",
+      "event": "dynamic",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47059671457,
+      "name": "npm_and_yarn in /telemetry-platform/frontend for websocket-driver - Update #1751308195",
+      "status": "completed"
+    },
+    {
+      "conclusion": "failure",
+      "created_at": "2026-12-03T07:39:04Z",
+      "event": "dynamic",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47059671189,
+      "name": "npm_and_yarn in /telemetry-platform/frontend for webpack-dev-middleware - Update #1751308200",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-03T07:39:04Z",
+      "event": "dynamic",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47059670991,
+      "name": "npm_and_yarn in /telemetry-platform/frontend for qs - Update #1751308175",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-03T07:39:04Z",
+      "event": "dynamic",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47059671179,
+      "name": "npm_and_yarn in /telemetry-platform/frontend for cross-spawn - Update #1751308209",
+      "status": "completed"
+    },
+    {
+      "conclusion": "failure",
+      "created_at": "2026-12-03T07:33:11Z",
+      "event": "push",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47058858000,
+      "name": ".github/workflows/document-control.yml",
+      "status": "completed"
+    },
+    {
+      "conclusion": "failure",
+      "created_at": "2026-12-03T07:33:10Z",
+      "event": "push",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47058856340,
+      "name": ".github/workflows/divergence-detect.yml",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-03T07:33:09Z",
+      "event": "dynamic",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47058853583,
+      "name": "Push on main",
+      "status": "completed"
+    },
+    {
+      "conclusion": "failure",
+      "created_at": "2026-12-03T07:33:09Z",
+      "event": "push",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47058854533,
+      "name": ".github/workflows/state-validate.yml",
+      "status": "completed"
+    }
+  ],
+  "default_branch": "main",
+  "head_check": {
+    "changed_paths_since_observed": [],
+    "current_head": "dd957c040a138535e9973114d134a83e386410ac"
+  },
+  "measures": {
+    "agent_tests_local": null,
+    "bridge_security_tests_local": {
+      "failed": 0,
+      "passed": 9,
+      "summary": "9 passed (local, pytest, tests/test_api_bridge_security.py)"
+    },
+    "gates_integration_tests_local": {
+      "failed": 5,
+      "passed": 6,
+      "summary": "6 passed, 5 failed (local, pytest, tests/test_gates_integration.py)"
+    },
+    "human_acceptance": null,
+    "human_task_matches_completed": null,
+    "human_workload_hours": null,
+    "independent_verification": null,
+    "net_resource_benefit": null,
+    "verified_human_outcomes": null
+  },
+  "merged_to_non_default_base": [
+    {
+      "base": "repair/api-bridge-fail-closed-20261022",
+      "merged_at": "2026-10-27T06:20:48Z",
+      "number": 124
+    },
+    {
+      "base": "copilot/research-comprehensive-audit",
+      "merged_at": "2026-09-11T09:47:44Z",
+      "number": 76
+    },
+    {
+      "base": "copilot/research-comprehensive-audit",
+      "merged_at": "2026-09-11T09:43:56Z",
+      "number": 75
+    },
+    {
+      "base": "copilot/research-comprehensive-audit",
+      "merged_at": "2026-09-11T09:45:51Z",
+      "number": 74
+    },
+    {
+      "base": "feature/m2r2-state-harmonization-humanaios",
+      "merged_at": "2026-08-13T20:53:50Z",
+      "number": 59
+    }
+  ],
+  "observed_at": "2026-12-06T22:02:01Z",
+  "observed_commit_time": "2026-12-03T07:33:05Z",
+  "observed_sha": "dd957c040a138535e9973114d134a83e386410ac",
+  "open_issues": [
+    {
+      "labels": [
+        "audit-protocol",
+        "needs-scope"
+      ],
+      "number": 122
+    },
+    {
+      "labels": [],
+      "number": 57
+    },
+    {
+      "labels": [
+        "acat-x",
+        "tier:study",
+        "phase:3"
+      ],
+      "number": 49
+    },
+    {
+      "labels": [
+        "acat-x",
+        "tier:study",
+        "phase:3"
+      ],
+      "number": 48
+    },
+    {
+      "labels": [
+        "acat-x",
+        "tier:study",
+        "phase:3"
+      ],
+      "number": 47
+    },
+    {
+      "labels": [
+        "acat-x",
+        "tier:study",
+        "phase:3"
+      ],
+      "number": 46
+    },
+    {
+      "labels": [
+        "acat-x",
+        "tier:study",
+        "phase:2"
+      ],
+      "number": 45
+    },
+    {
+      "labels": [
+        "acat-x",
+        "tier:contribute",
+        "phase:2"
+      ],
+      "number": 44
+    },
+    {
+      "labels": [
+        "acat-x",
+        "tier:study",
+        "phase:2"
+      ],
+      "number": 43
+    },
+    {
+      "labels": [
+        "acat-x",
+        "tier:study",
+        "phase:2"
+      ],
+      "number": 42
+    },
+    {
+      "labels": [
+        "acat-x",
+        "tier:contribute",
+        "phase:1"
+      ],
+      "number": 41
+    }
+  ],
+  "open_prs": [
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "5b4bd95bc4617eee1e868ed0d20e045466553dfc",
+      "number": 138,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "c096f9262fc8f73ad738023ffca1539978a9ea3b",
+      "number": 137,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "d4700b7430a5b90256cfb02ae9b4d96ee87a4386",
+      "number": 136,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "9645646f4865a2d1f12a6f8b8374bd31d91f8d39",
+      "number": 135,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "f7bc29a586cf329c1612997f1c27c4180816fc15",
+      "number": 134,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "91e5e8f698034ce7c2989e0441ca8e30b1ac756b",
+      "number": 131,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "9e739eda0a28fd2999a5ba3b705b66cf7f20914c",
+      "number": 130,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "2782375fc5c04dfe3a44fdad9bc49ce8c167a2d6",
+      "number": 129,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "952259546d09da327bf9823e10f8315c339be73f",
+      "number": 128,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "8f6d4e95bc3aad82c68c831e060229bcc0294220",
+      "number": 127,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "233efede80c5daab62bc28e5591f80025f8c5f43",
+      "number": 121,
+      "unresolved_threads": 1
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "fa0badc68892eb4d11dc0b99ca5c88ca8790fc8e",
+      "number": 120,
+      "unresolved_threads": 1
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "abe65b07d9996d31f2091d68832520493632297e",
+      "number": 119,
+      "unresolved_threads": 1
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "978a997851ecc859ab4ac4abbba6a9584af0a787",
+      "number": 118,
+      "unresolved_threads": 1
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "e7d53abf529ff2fa27f238444e78cb66ae2ce81d",
+      "number": 117,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "fbcbec2d98240421ffec2f12ceeb6e96804344b5",
+      "number": 92,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "d8949f8c65264e8a7c0d02010f87c3e5d9bcae93",
+      "number": 91,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "5ce76efe1c8ae0232077becc291284c480cacd25",
+      "number": 90,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "99f80b9a7039a08bbc920b2c6da593bb0aa44958",
+      "number": 80,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "981dfca26185878039d0d90c995dba3e4e86e8ff",
+      "number": 79,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "fa0fbadc9feed21ebe27d06b4cce69ed0ce9afca",
+      "number": 78,
+      "unresolved_threads": 0
+    }
+  ],
+  "paths_present": {
+    "KNOWN_ISSUES.md": true,
+    "README.md": true,
+    "agent/task_service.py": true,
+    "apps/api/src/agents/agents.service.ts": true,
+    "docs/PHASE_1B_ROADMAP.md": true,
+    "intent-os-universal-v2.html": true,
+    "offline-integration/automation/api_bridge_db.py": true,
+    "src/gates/resource_guard.py": true,
+    "supabase/schema.sql": true,
+    "telemetry-platform/backend/server.js": true,
+    "tools/acat_observability_bridge.py": true
+  },
+  "pr_counts": {
+    "CLOSED": 11,
+    "MERGED": 86,
+    "OPEN": 21
+  },
+  "repo": "humanaios-ui/humanaios",
+  "schema": "observatory-e0-facts/1",
+  "tracked_file_count": 982,
+  "visibility": "public",
+  "workflow_files": [
+    ".github/workflows/api-bridge-security-regression.yml",
+    ".github/workflows/divergence-detect.yml",
+    ".github/workflows/document-control.yml",
+    ".github/workflows/mesh-sync-batch.yml",
+    ".github/workflows/setup-supabase-webhook.yml",
+    ".github/workflows/state-validate.yml"
+  ],
+  "workflows_registered": [
+    {
+      "name": "API Bridge Sandbox Security Regression",
+      "path": ".github/workflows/api-bridge-security-regression.yml",
+      "state": "active"
+    },
+    {
+      "name": ".github/workflows/divergence-detect.yml",
+      "path": ".github/workflows/divergence-detect.yml",
+      "state": "active"
+    },
+    {
+      "name": ".github/workflows/document-control.yml",
+      "path": ".github/workflows/document-control.yml",
+      "state": "active"
+    },
+    {
+      "name": "Mesh-Sync-Batch \u2014 Decision Dispatch (CNS)",
+      "path": ".github/workflows/mesh-sync-batch.yml",
+      "state": "active"
+    },
+    {
+      "name": "Synthetic Offline Witness Qualification",
+      "path": ".github/workflows/offline-witness-sandbox.yml",
+      "state": "active"
+    },
+    {
+      "name": "Setup Supabase Webhook \u2014 Governance Sync",
+      "path": ".github/workflows/setup-supabase-webhook.yml",
+      "state": "active"
+    },
+    {
+      "name": ".github/workflows/state-validate.yml",
+      "path": ".github/workflows/state-validate.yml",
+      "state": "active"
+    },
+    {
+      "name": "Copilot",
+      "path": "dynamic/agents/copilot-pull-request-reviewer",
+      "state": "active"
+    },
+    {
+      "name": "Copilot cloud agent",
+      "path": "dynamic/copilot-swe-agent/copilot",
+      "state": "active"
+    },
+    {
+      "name": "Dependabot Updates",
+      "path": "dynamic/dependabot/dependabot-updates",
+      "state": "active"
+    },
+    {
+      "name": "CodeQL",
+      "path": "dynamic/github-code-scanning/codeql",
+      "state": "active"
+    }
+  ]
+}
