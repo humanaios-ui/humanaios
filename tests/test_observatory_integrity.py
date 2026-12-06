@@ -5,6 +5,7 @@ Each control has a discriminating (negative) fixture; docs/observatory/README.md
 mutation that proves each test can fail.
 """
 import copy
+from datetime import datetime, timedelta
 import json
 import os
 import re
@@ -258,7 +259,7 @@ class TestStatusIndicator(Base):
         pub = self.published()
         st = S.build_status(pub, "OK", "NONE", NOW, observed_at=self.facts["observed_at"])
         self.assertEqual(st["state"], "CURRENT")
-        self.assertEqual(st["valid_until"], "2026-12-07T22:38:54Z")
+        self.assertEqual(st["valid_until"], (datetime.strptime(self.facts["observed_at"], "%Y-%m-%dT%H:%M:%SZ") + timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ"))
 
     def test_every_non_success_outcome_is_never_current(self):
         pub = self.published()
