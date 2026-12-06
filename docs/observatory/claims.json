@@ -3,259 +3,1317 @@
   "note": "Curated claim catalog. Statuses are COMPUTED by tools/observatory_e0.py from facts.json; 'ceiling' is the best status a claim may ever show. Nothing here grants authority.",
   "ops_revision": "cb46954c7b43fe91227552ffb536ccfdcd5a45f4",
   "claims": [
-    {"id": "intent-readme", "section": "F", "chain": "intention", "kind": "static", "bind": {"path": "README.md"}, "ceiling": "BLUE", "class": "DOCUMENTED", "method": "none",
-     "text": "README states HumanAIOS is an AI-human orchestration platform where workers complete real-world tasks delegated by AI agents, in pre-launch R&D.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:README.md", "source_revision": "@observed",
-     "uncertainty": "Statement of intent only; says nothing about implementation or outcomes."},
-    {"id": "intent-brokerage", "section": "F", "chain": "intention", "kind": "assertion", "ceiling": "BLUE", "class": "DOCUMENTED", "method": "proposed integration",
-     "text": "Issue #57 (2026-08-08) planned Phase 1 Fair Research Task Brokerage: 20-50 real matches over 6 weeks, decision 2026-09-12.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios#57", "source_revision": "issue-open-observed",
-     "uncertainty": "Plan text. Issue has 0 comments; no evidence of any executed match."},
-    {"id": "req-register-absent", "section": "G", "chain": "requirements", "kind": "assertion", "ceiling": "GRAY", "class": "ABSENCE_OBSERVED", "method": "none",
-     "text": "No consolidated requirements or milestone register for human-agent task delivery was found at the observed tree (docs/ and root planning files inspected by path and title only).",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:docs/", "source_revision": "@observed",
-     "uncertainty": "Path/title inspection only; not all tracked files were read. Absence is UNKNOWN, not zero."},
-    {"id": "req-phase1b", "section": "C", "chain": "requirements", "kind": "static", "bind": {"path": "docs/PHASE_1B_ROADMAP.md"}, "ceiling": "AMBER", "class": "DOCUMENTED", "method": "none",
-     "text": "Phase 1b roadmap (ACAT-X integration and behavioral baseline) is marked READY FOR ADMIRAL REVIEW; it covers the governance/research track, not platform task delivery.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:docs/PHASE_1B_ROADMAP.md", "source_revision": "@observed",
-     "uncertainty": "Document self-dates to 2026-08-15; no completion evidence read."},
-    {"id": "res-api", "section": "D", "chain": "implementation", "kind": "static", "bind": {"path": "apps/api/src/agents/agents.service.ts"}, "ceiling": "AMBER", "class": "OBSERVED_REMOTE", "method": "native implementation",
-     "text": "NestJS API code exists for agent registry and auth (apps/api/src/agents, apps/api/src/auth).",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:apps/api/src/agents/agents.service.ts", "source_revision": "@observed",
-     "uncertainty": "Code present; no hosted CI run, deployment, or runtime evidence. Agent records only; no human-worker entity."},
-    {"id": "res-taskservice", "section": "D", "chain": "tasks", "kind": "static", "bind": {"path": "agent/task_service.py"}, "ceiling": "AMBER", "class": "OBSERVED_REMOTE", "method": "native implementation",
-     "text": "Flask task-submission/status service with a priority queue and worker threads is implemented in agent/ (agent-side tasks).",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:agent/task_service.py", "source_revision": "@observed",
-     "uncertainty": "TaskWorker is a software thread worker, not a human. Not run here; its dependencies were not installed."},
-    {"id": "test-agent-local", "section": "F", "chain": "tests", "kind": "measure", "bind": {"key": "agent_tests_local"}, "ceiling": "GREEN", "class": "NOT_RUN", "method": "operational verification",
-     "text": "agent/test_*.py local result.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:agent/test_task_service.py", "source_revision": "@observed",
-     "depends_on": ["res-taskservice"], "uncertainty": "Not run (prometheus/opentelemetry dependencies not installed). UNKNOWN."},
-    {"id": "res-bridge", "section": "D", "chain": "implementation", "kind": "static", "bind": {"path": "offline-integration/automation/api_bridge_db.py"}, "ceiling": "AMBER", "class": "OBSERVED_REMOTE", "method": "native implementation",
-     "text": "API bridge with scoped loopback auth and fail-closed durability merged to main via PR #123.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios#123", "source_revision": "@observed",
-     "uncertainty": "Merged is not verified. PR text itself states no live deployment or audit certification is claimed."},
-    {"id": "test-bridge-local", "section": "F", "chain": "tests", "kind": "measure", "bind": {"key": "bridge_security_tests_local"}, "ceiling": "GREEN", "class": "OBSERVED_LOCAL", "method": "operational verification",
-     "text": "tests/test_api_bridge_security.py run locally (synthetic, scope: that file only).",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:tests/test_api_bridge_security.py", "source_revision": "@observed",
-     "depends_on": ["res-bridge"], "uncertainty": "Local run by the observer with Flask 3/SQLAlchemy 2; not a hosted or independent run."},
-    {"id": "test-gates-local", "section": "F", "chain": "tests", "kind": "measure", "bind": {"key": "gates_integration_tests_local"}, "ceiling": "GREEN", "class": "OBSERVED_LOCAL", "method": "operational verification",
-     "text": "tests/test_gates_integration.py run locally.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:tests/test_gates_integration.py", "source_revision": "@observed",
-     "depends_on": ["res-gates"], "uncertainty": "Failures are test/code mismatches (NameError, missing ctor arg, one assertion); cause not independently reviewed."},
-    {"id": "res-gates", "section": "D", "chain": "implementation", "kind": "static", "bind": {"path": "src/gates/resource_guard.py"}, "ceiling": "AMBER", "class": "OBSERVED_REMOTE", "method": "native implementation",
-     "text": "Resource guard / readiness gate / sentinel code exists in src/gates.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:src/gates/resource_guard.py", "source_revision": "@observed",
-     "uncertainty": "Whether it is wired into any task flow is not established."},
-    {"id": "res-auth-issue", "section": "H", "chain": "findings", "kind": "static", "bind": {"path": "KNOWN_ISSUES.md"}, "ceiling": "AMBER", "class": "DOCUMENTED", "method": "none",
-     "text": "KNOWN_ISSUES.md lists an auth dependency-injection defect as In Progress (self-dated 2026-02-08, target fix Day 4).",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:KNOWN_ISSUES.md", "source_revision": "@observed",
-     "uncertainty": "No later status found. Unreconciled with the current apps/api and src/auth-system code; may be resolved or stale."},
-    {"id": "res-schema", "section": "G", "chain": "resources", "kind": "static", "bind": {"path": "supabase/schema.sql"}, "ceiling": "AMBER", "class": "OBSERVED_REMOTE", "method": "native implementation",
-     "text": "supabase/schema.sql defines governance mesh tables (pending_decisions, ratified_decisions, m3_metrics, mesh_state, sync_log, witness_snapshots).",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:supabase/schema.sql", "source_revision": "@observed",
-     "uncertainty": "Deployment of this schema is not evidenced."},
-    {"id": "gap-human-model", "section": "G", "chain": "requirements", "kind": "assertion", "ceiling": "AMBER", "class": "ABSENCE_OBSERVED", "method": "none",
-     "text": "No human-worker, human-task, consent or workload table/entity was found in supabase/schema.sql or apps/api/src (only agent entities).",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:supabase/schema.sql", "source_revision": "@observed",
-     "depends_on": ["res-schema", "res-api"], "uncertainty": "Other schemas/branches were not searched; may exist outside the inspected files."},
-    {"id": "res-telemetry", "section": "D", "chain": "implementation", "kind": "static", "bind": {"path": "telemetry-platform/backend/server.js"}, "ceiling": "AMBER", "class": "OBSERVED_REMOTE", "method": "native implementation",
-     "text": "Telemetry platform (Node backend + React frontend) exists; many open PRs are dependency bumps for its manifests.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:telemetry-platform/", "source_revision": "@observed",
-     "uncertainty": "No runtime or deployment evidence. Dependency bump PRs unreviewed."},
-    {"id": "res-acat", "section": "D", "chain": "resources", "kind": "static", "bind": {"path": "tools/acat_observability_bridge.py"}, "ceiling": "AMBER", "class": "OBSERVED_REMOTE", "method": "native implementation",
-     "text": "ACAT collection/observability code exists (acat_dimensional_collection.py, tools/acat_observability_bridge.py).",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:tools/acat_observability_bridge.py", "source_revision": "@observed",
-     "uncertainty": "Not run; research outcomes not read."},
-    {"id": "res-intentos", "section": "G", "chain": "resources", "kind": "static", "bind": {"path": "intent-os-universal-v2.html"}, "ceiling": "BLUE", "class": "OBSERVED_REMOTE", "method": "synthetic demonstration",
-     "text": "INTENT-OS appears here only as a static HTML artifact; the INTENT-OS workflows and graph live in humanaios-ui/operations.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:intent-os-universal-v2.html", "source_revision": "@observed",
-     "uncertainty": "Integration with this platform not established."},
-    {"id": "xrepo-miner", "section": "G", "chain": "resources", "kind": "assertion", "ceiling": "BLUE", "class": "OBSERVED_REMOTE", "method": "proposed integration",
-     "text": "Resource Miner is implemented in humanaios-ui/operations (humanaios-funding-pipeline/resource-miner, resource-miner-*.yml workflows); no integration into humanaios observed.",
-     "source_repo": "humanaios-ui/operations", "source_ref": "humanaios-ui/operations:humanaios-funding-pipeline/resource-miner", "source_revision": "@ops",
-     "uncertainty": "Tree listing only; operations code was not executed. Whether it matches human capability to platform tasks is UNKNOWN."},
-    {"id": "xrepo-reflex", "section": "G", "chain": "resources", "kind": "assertion", "ceiling": "BLUE", "class": "OBSERVED_REMOTE", "method": "proposed integration",
-     "text": "On-Track Reflex, Witness/SCVC and system-graph freshness workflows exist in humanaios-ui/operations (on-track-reflex-observe.yml, scvc-milestone-witness.yml, system-graph-freshness.yml); none exist in humanaios.",
-     "source_repo": "humanaios-ui/operations", "source_ref": "humanaios-ui/operations:.github/workflows/on-track-reflex-observe.yml", "source_revision": "@ops",
-     "uncertainty": "Read-only inspection; patterns are reused as design references only, not wired in."},
-    {"id": "xrepo-observatory", "section": "G", "chain": "resources", "kind": "assertion", "ceiling": "BLUE", "class": "OBSERVED_REMOTE", "method": "synthetic demonstration",
-     "text": "Operations Observatory E0 (docs/OPERATIONS_OBSERVATORY_E0.md) is an existing read-only browser projection of humanaios, operations and lasting-light-ai issues/PRs; this dashboard follows its authority-NONE, UNKNOWN-not-zero and STALE conventions without duplicating it.",
-     "source_repo": "humanaios-ui/operations", "source_ref": "humanaios-ui/operations:docs/OPERATIONS_OBSERVATORY_E0.md", "source_revision": "@ops",
-     "uncertainty": "Its draft/admission state was not verified here."},
-    {"id": "gap-router-graph-tm", "section": "G", "chain": "resources", "kind": "assertion", "ceiling": "GRAY", "class": "ABSENCE_OBSERVED", "method": "none",
-     "text": "Signal Router, Session Graph, Truth Maintenance, Resource Brokerage: 0 content matches in humanaios at the observed revision; operations was searched by path only (no match). Implementation status UNKNOWN.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:(tree-wide content search)", "source_revision": "@observed",
-     "uncertainty": "Docs naming these concepts elsewhere would not be found by this search. Do not assume integration."},
-    {"id": "gap-match-engine", "section": "G", "chain": "resources", "kind": "assertion", "ceiling": "AMBER", "class": "ABSENCE_OBSERVED", "method": "none",
-     "text": "No capability-to-requirement matcher between human workers and tasks was found in this repository.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:agent/ apps/api/src", "source_revision": "@observed",
-     "depends_on": ["gap-human-model"], "uncertainty": "Searched agent/, apps/api/src for match/skill/capability; other code not read."},
-    {"id": "census-doc", "section": "F", "chain": "findings", "kind": "fact_value", "bind": {"literal": 976}, "group": "tracked-file-count", "ceiling": "BLUE", "class": "DOCUMENTED", "method": "none",
-     "text": "Document-intelligence census README reports 976 tracked paths, 0 inspected, pinned to commit ebe164d.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:audits/document-intelligence/README.md", "source_revision": "@observed",
-     "uncertainty": "Pinned to an older revision (ebe164d); a different count is expected but is not reconciled in-repo."},
-    {"id": "count-tracked", "section": "F", "chain": "findings", "kind": "fact_value", "bind": {"fact": "tracked_file_count"}, "group": "tracked-file-count", "ceiling": "BLUE", "class": "OBSERVED_REMOTE", "method": "none",
-     "text": "git ls-tree at the observed revision lists tracked files.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:(git ls-tree)", "source_revision": "@observed",
-     "uncertainty": "Includes compiled .pyc files."},
-    {"id": "ci-docctl", "section": "E", "chain": "tests", "kind": "ci", "bind": {"workflow": ".github/workflows/document-control.yml", "event": "push"}, "ceiling": "GREEN", "class": "OBSERVED_REMOTE", "method": "operational verification",
-     "text": "document-control.yml push run at the observed head.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:.github/workflows/document-control.yml", "source_revision": "@observed",
-     "uncertainty": "Run named by file path indicates the workflow file did not load."},
-    {"id": "ci-diverg", "section": "E", "chain": "tests", "kind": "ci", "bind": {"workflow": ".github/workflows/divergence-detect.yml", "event": "push"}, "ceiling": "GREEN", "class": "OBSERVED_REMOTE", "method": "operational verification",
-     "text": "divergence-detect.yml push run at the observed head.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:.github/workflows/divergence-detect.yml", "source_revision": "@observed",
-     "uncertainty": "No scheduled run at this head; its daily schedule appears not to execute."},
-    {"id": "ci-stateval", "section": "E", "chain": "tests", "kind": "ci", "bind": {"workflow": ".github/workflows/state-validate.yml", "event": "push"}, "ceiling": "GREEN", "class": "OBSERVED_REMOTE", "method": "operational verification",
-     "text": "state-validate.yml push run at the observed head.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:.github/workflows/state-validate.yml", "source_revision": "@observed",
-     "uncertainty": "No scheduled run at this head."},
-    {"id": "ci-meshsync", "section": "E", "chain": "tests", "kind": "ci", "bind": {"workflow": "Mesh-Sync-Batch \u2014 Decision Dispatch (CNS)", "event": "schedule"}, "ceiling": "GREEN", "class": "OBSERVED_REMOTE", "method": "operational verification",
-     "text": "Mesh-Sync-Batch scheduled runs at the observed head (workflow has a DRY_RUN safety lock).",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:.github/workflows/mesh-sync-batch.yml", "source_revision": "@observed",
-     "uncertainty": "Scope: the dry-run dispatch job only. Does not test platform code."},
-    {"id": "ci-bridge-sec", "section": "E", "chain": "tests", "kind": "ci", "bind": {"workflow": "API Bridge Sandbox Security Regression"}, "ceiling": "GREEN", "class": "NOT_RUN", "method": "operational verification",
-     "text": "API Bridge Sandbox Security Regression at the observed head.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:.github/workflows/api-bridge-security-regression.yml", "source_revision": "@observed",
-     "depends_on": ["res-bridge"], "uncertainty": "Workflow triggers only on pull_request/workflow_dispatch; no run exists for the main head. A pass on an old PR head would not count."},
-    {"id": "ci-witness", "section": "E", "chain": "tests", "kind": "ci", "bind": {"workflow": "Synthetic Offline Witness Qualification"}, "ceiling": "GREEN", "class": "NOT_RUN", "method": "synthetic demonstration",
-     "text": "Synthetic Offline Witness Qualification at the observed head.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:.github/workflows/offline-witness-sandbox.yml", "source_revision": "@observed",
-     "uncertainty": "Workflow is registered in GitHub but its file is absent from the main tree."},
-    {"id": "merged-124", "section": "E", "chain": "implementation", "kind": "merged_base", "bind": {"pr": 124}, "ceiling": "GREEN", "class": "OBSERVED_REMOTE", "method": "synthetic demonstration",
-     "text": "PR #124 (synthetic offline witness pilot) is MERGED.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios#124", "source_revision": "@observed",
-     "uncertainty": "Merged into base repair/api-bridge-fail-closed-20261022 (not main), about 18 s after PR #123 merged; tests/offline_witness_pilot is absent from main. Both facts preserved."},
-    {"id": "review-open", "section": "H", "chain": "findings", "kind": "review", "bind": {"scope": "open_prs"}, "ceiling": "GREEN", "class": "OBSERVED_REMOTE", "method": "operational verification",
-     "text": "Unresolved review threads on open PRs.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:open PRs", "source_revision": "@observed",
-     "uncertainty": "Threads observed on dependency-bump PRs only; first 100 threads per PR read."},
-    {"id": "issue-122", "section": "H", "chain": "findings", "kind": "assertion", "ceiling": "AMBER", "class": "OBSERVED_REMOTE", "method": "operational verification",
-     "text": "Issue #122 (open, needs-scope): red-team follow-up 2026-10-22 gives C1 INCONCLUSIVE, C2 applicability unconfirmed; exposure and incidents UNVERIFIED; scope block not confirmed.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios#122", "source_revision": "issue-open-observed",
-     "uncertainty": "Canonical spec lives in humanaios-ui/operations#974 (not read in full)."},
-    {"id": "wf-invalid", "section": "H", "chain": "findings", "kind": "assertion", "ceiling": "RED", "class": "OBSERVED_LOCAL", "method": "operational verification",
-     "text": "actionlint v1.7.7 reports 3 workflow files as not parseable YAML at the observed revision (document-control, divergence-detect, state-validate); matches their push failures.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:.github/workflows/", "source_revision": "@observed",
-     "depends_on": ["ci-docctl", "ci-diverg", "ci-stateval"], "uncertainty": "Embedded heredoc/script text at column 0 is the apparent cause; fix not attempted."},
-    {"id": "match-delivery", "section": "I", "chain": "tasks", "kind": "measure", "bind": {"key": "human_task_matches_completed"}, "ceiling": "GREEN", "class": "NOT_MEASURED", "method": "operational verification",
-     "text": "Human-task matches completed through the platform.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios#57", "source_revision": "@observed",
-     "depends_on": ["gap-match-engine"], "uncertainty": "No record found in evidence. UNKNOWN, not zero."},
-    {"id": "workload-human", "section": "I", "chain": "tasks", "kind": "measure", "bind": {"key": "human_workload_hours"}, "ceiling": "GREEN", "class": "NOT_MEASURED", "method": "operational verification",
-     "text": "Human-required workload and resource utility.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:(none)", "source_revision": "@observed",
-     "uncertainty": "No workload instrumentation found. UNKNOWN."},
-    {"id": "indep-verif", "section": "K", "chain": "outcomes", "kind": "measure", "bind": {"key": "independent_verification"}, "ceiling": "GREEN", "class": "NOT_MEASURED", "method": "operational verification",
-     "text": "Independent verification of platform behavior.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios#122", "source_revision": "@observed",
-     "depends_on": ["issue-122"], "uncertainty": "Issue #122 is INCONCLUSIVE; no independent PASS recorded."},
-    {"id": "human-accept", "section": "K", "chain": "outcomes", "kind": "measure", "bind": {"key": "human_acceptance"}, "ceiling": "GREEN", "class": "NOT_MEASURED", "method": "operational verification",
-     "text": "Human acceptance of a platform release.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:(none)", "source_revision": "@observed",
-     "uncertainty": "No acceptance record observed. UNKNOWN."},
-    {"id": "authz-deploy", "section": "K", "chain": "outcomes", "kind": "authorization", "bind": {"key": "deployment", "require": "GRANTED"}, "ceiling": "GREEN", "class": "ABSENCE_OBSERVED", "method": "none",
-     "text": "Authorization to deploy.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:(none)", "source_revision": "@observed",
-     "uncertainty": "No grant observed. A visualization is not an authorization."},
-    {"id": "authz-readme", "section": "K", "chain": "outcomes", "kind": "authorization", "bind": {"key": "readme_publication", "require": "GRANTED"}, "ceiling": "GREEN", "class": "ABSENCE_OBSERVED", "method": "none",
-     "text": "Authorization to show this graphic in the public README (public/private boundary review).",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:README.md", "source_revision": "@observed",
-     "uncertainty": "Not requested or granted. README untouched."},
-    {"id": "authz-automation", "section": "K", "chain": "outcomes", "kind": "authorization", "bind": {"key": "observatory_automation", "require": "GRANTED"}, "ceiling": "GREEN", "class": "ABSENCE_OBSERVED", "method": "none",
-     "text": "Authorization to enable the observatory-update workflow (variable, schedule, publish).",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:.github/workflows/observatory-update.yml", "source_revision": "@observed",
-     "uncertainty": "Workflow ships disabled; enabling is a human decision."},
-    {"id": "outcome-human", "section": "F", "chain": "outcomes", "kind": "measure", "bind": {"key": "verified_human_outcomes"}, "ceiling": "GREEN", "class": "NOT_MEASURED", "method": "operational verification",
-     "text": "Verified human outcomes (actual human benefit).",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:(none)", "source_revision": "@observed",
-     "depends_on": ["match-delivery", "human-accept"], "uncertainty": "No outcome record exists in evidence. UNKNOWN."},
-    {"id": "outcome-net", "section": "F", "chain": "outcomes", "kind": "measure", "bind": {"key": "net_resource_benefit"}, "ceiling": "GREEN", "class": "NOT_MEASURED", "method": "operational verification",
-     "text": "Net resource benefit.",
-     "source_repo": "humanaios-ui/humanaios", "source_ref": "humanaios-ui/humanaios:RESOURCE_MEASUREMENT_CONTRACT.md", "source_revision": "@observed",
-     "depends_on": ["outcome-human"], "uncertainty": "Contract documents exist; no measured net value found. UNKNOWN."}
+    {
+      "id": "intent-readme",
+      "section": "F",
+      "chain": "intention",
+      "kind": "static",
+      "bind": {
+        "path": "README.md"
+      },
+      "ceiling": "BLUE",
+      "class": "DOCUMENTED",
+      "method": "none",
+      "text": "README states HumanAIOS is an AI-human orchestration platform where workers complete real-world tasks delegated by AI agents, in pre-launch R&D.",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:README.md",
+      "source_revision": "@observed",
+      "uncertainty": "Statement of intent only; says nothing about implementation or outcomes."
+    },
+    {
+      "id": "intent-brokerage",
+      "section": "F",
+      "chain": "intention",
+      "kind": "assertion",
+      "ceiling": "BLUE",
+      "class": "DOCUMENTED",
+      "method": "proposed integration",
+      "text": "Issue #57 (2026-08-08) planned Phase 1 Fair Research Task Brokerage: 20-50 real matches over 6 weeks, decision 2026-09-12.",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios#57",
+      "source_revision": "issue-open-observed",
+      "uncertainty": "Plan text. Issue has 0 comments; no evidence of any executed match."
+    },
+    {
+      "id": "req-register-absent",
+      "section": "G",
+      "chain": "requirements",
+      "kind": "assertion",
+      "ceiling": "GRAY",
+      "class": "ABSENCE_OBSERVED",
+      "method": "none",
+      "text": "No consolidated requirements or milestone register for human-agent task delivery was found at the observed tree (docs/ and root planning files inspected by path and title only).",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:docs/",
+      "source_revision": "@observed",
+      "uncertainty": "Path/title inspection only; not all tracked files were read. Absence is UNKNOWN, not zero."
+    },
+    {
+      "id": "req-phase1b",
+      "section": "C",
+      "chain": "requirements",
+      "kind": "static",
+      "bind": {
+        "path": "docs/PHASE_1B_ROADMAP.md"
+      },
+      "ceiling": "AMBER",
+      "class": "DOCUMENTED",
+      "method": "none",
+      "text": "Phase 1b roadmap (ACAT-X integration and behavioral baseline) is marked READY FOR ADMIRAL REVIEW; it covers the governance/research track, not platform task delivery.",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:docs/PHASE_1B_ROADMAP.md",
+      "source_revision": "@observed",
+      "uncertainty": "Document self-dates to 2026-08-15; no completion evidence read."
+    },
+    {
+      "id": "res-api",
+      "section": "D",
+      "chain": "implementation",
+      "kind": "static",
+      "bind": {
+        "path": "apps/api/src/agents/agents.service.ts"
+      },
+      "ceiling": "AMBER",
+      "class": "OBSERVED_REMOTE",
+      "method": "native implementation",
+      "text": "NestJS API code exists for agent registry and auth (apps/api/src/agents, apps/api/src/auth).",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:apps/api/src/agents/agents.service.ts",
+      "source_revision": "@observed",
+      "uncertainty": "Code present; no hosted CI run, deployment, or runtime evidence. Agent records only; no human-worker entity."
+    },
+    {
+      "id": "res-taskservice",
+      "section": "D",
+      "chain": "tasks",
+      "kind": "static",
+      "bind": {
+        "path": "agent/task_service.py"
+      },
+      "ceiling": "AMBER",
+      "class": "OBSERVED_REMOTE",
+      "method": "native implementation",
+      "text": "Flask task-submission/status service with a priority queue and worker threads is implemented in agent/ (agent-side tasks).",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:agent/task_service.py",
+      "source_revision": "@observed",
+      "uncertainty": "TaskWorker is a software thread worker, not a human. Not run here; its dependencies were not installed."
+    },
+    {
+      "id": "test-agent-local",
+      "section": "F",
+      "chain": "tests",
+      "kind": "measure",
+      "bind": {
+        "key": "agent_tests_local"
+      },
+      "ceiling": "GREEN",
+      "class": "NOT_RUN",
+      "method": "operational verification",
+      "text": "agent/test_*.py local result.",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:agent/test_task_service.py",
+      "source_revision": "@observed",
+      "depends_on": [
+        "res-taskservice"
+      ],
+      "uncertainty": "Not run (prometheus/opentelemetry dependencies not installed). UNKNOWN."
+    },
+    {
+      "id": "res-bridge",
+      "section": "D",
+      "chain": "implementation",
+      "kind": "static",
+      "bind": {
+        "path": "offline-integration/automation/api_bridge_db.py"
+      },
+      "ceiling": "AMBER",
+      "class": "OBSERVED_REMOTE",
+      "method": "native implementation",
+      "text": "API bridge with scoped loopback auth and fail-closed durability merged to main via PR #123.",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios#123",
+      "source_revision": "@observed",
+      "uncertainty": "Merged is not verified. PR text itself states no live deployment or audit certification is claimed."
+    },
+    {
+      "id": "test-bridge-local",
+      "section": "F",
+      "chain": "tests",
+      "kind": "measure",
+      "bind": {
+        "key": "bridge_security_tests_local"
+      },
+      "ceiling": "GREEN",
+      "class": "OBSERVED_LOCAL",
+      "method": "operational verification",
+      "text": "tests/test_api_bridge_security.py run locally (synthetic, scope: that file only).",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:tests/test_api_bridge_security.py",
+      "source_revision": "@observed",
+      "depends_on": [
+        "res-bridge"
+      ],
+      "uncertainty": "Local run by the observer with Flask 3/SQLAlchemy 2; not a hosted or independent run."
+    },
+    {
+      "id": "test-gates-local",
+      "section": "F",
+      "chain": "tests",
+      "kind": "measure",
+      "bind": {
+        "key": "gates_integration_tests_local"
+      },
+      "ceiling": "GREEN",
+      "class": "OBSERVED_LOCAL",
+      "method": "operational verification",
+      "text": "tests/test_gates_integration.py run locally.",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:tests/test_gates_integration.py",
+      "source_revision": "@observed",
+      "depends_on": [
+        "res-gates"
+      ],
+      "uncertainty": "Reproduced: 3 tests call ResourceGuard() without the required budget argument, 1 raises NameError (ResourceEstimate not imported), 1 expects PASS where SentinelGate returns MARGINAL. Deterministic test/API contract drift from one commit, not environmental; not fixed."
+    },
+    {
+      "id": "res-gates",
+      "section": "D",
+      "chain": "implementation",
+      "kind": "static",
+      "bind": {
+        "path": "src/gates/resource_guard.py"
+      },
+      "ceiling": "AMBER",
+      "class": "OBSERVED_REMOTE",
+      "method": "native implementation",
+      "text": "Resource guard / readiness gate / sentinel code exists in src/gates.",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:src/gates/resource_guard.py",
+      "source_revision": "@observed",
+      "uncertainty": "Whether it is wired into any task flow is not established."
+    },
+    {
+      "id": "res-auth-issue",
+      "section": "H",
+      "chain": "findings",
+      "kind": "static",
+      "bind": {
+        "path": "KNOWN_ISSUES.md"
+      },
+      "ceiling": "AMBER",
+      "class": "DOCUMENTED",
+      "method": "none",
+      "text": "KNOWN_ISSUES.md lists an auth dependency-injection defect as In Progress (self-dated 2026-02-08, target fix Day 4).",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:KNOWN_ISSUES.md",
+      "source_revision": "@observed",
+      "uncertainty": "No later status found. Unreconciled with the current apps/api and src/auth-system code; may be resolved or stale."
+    },
+    {
+      "id": "res-schema",
+      "section": "G",
+      "chain": "resources",
+      "kind": "static",
+      "bind": {
+        "path": "supabase/schema.sql"
+      },
+      "ceiling": "AMBER",
+      "class": "OBSERVED_REMOTE",
+      "method": "native implementation",
+      "text": "supabase/schema.sql defines governance mesh tables (pending_decisions, ratified_decisions, m3_metrics, mesh_state, sync_log, witness_snapshots).",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:supabase/schema.sql",
+      "source_revision": "@observed",
+      "uncertainty": "Deployment of this schema is not evidenced."
+    },
+    {
+      "id": "gap-human-model",
+      "section": "G",
+      "chain": "requirements",
+      "kind": "assertion",
+      "ceiling": "AMBER",
+      "class": "ABSENCE_OBSERVED",
+      "method": "none",
+      "text": "No human-worker, human-task, consent or workload table/entity was found in supabase/schema.sql or apps/api/src (only agent entities).",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:supabase/schema.sql",
+      "source_revision": "@observed",
+      "depends_on": [
+        "res-schema",
+        "res-api"
+      ],
+      "uncertainty": "Other schemas/branches were not searched; may exist outside the inspected files."
+    },
+    {
+      "id": "res-telemetry",
+      "section": "D",
+      "chain": "implementation",
+      "kind": "static",
+      "bind": {
+        "path": "telemetry-platform/backend/server.js"
+      },
+      "ceiling": "AMBER",
+      "class": "OBSERVED_REMOTE",
+      "method": "native implementation",
+      "text": "Telemetry platform (Node backend + React frontend) exists; many open PRs are dependency bumps for its manifests.",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:telemetry-platform/",
+      "source_revision": "@observed",
+      "uncertainty": "No runtime or deployment evidence. Dependency bump PRs unreviewed."
+    },
+    {
+      "id": "res-acat",
+      "section": "D",
+      "chain": "resources",
+      "kind": "static",
+      "bind": {
+        "path": "tools/acat_observability_bridge.py"
+      },
+      "ceiling": "AMBER",
+      "class": "OBSERVED_REMOTE",
+      "method": "native implementation",
+      "text": "ACAT collection/observability code exists (acat_dimensional_collection.py, tools/acat_observability_bridge.py).",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:tools/acat_observability_bridge.py",
+      "source_revision": "@observed",
+      "uncertainty": "Not run; research outcomes not read."
+    },
+    {
+      "id": "res-intentos",
+      "section": "G",
+      "chain": "resources",
+      "kind": "static",
+      "bind": {
+        "path": "intent-os-universal-v2.html"
+      },
+      "ceiling": "BLUE",
+      "class": "OBSERVED_REMOTE",
+      "method": "synthetic demonstration",
+      "text": "INTENT-OS appears here only as a static HTML artifact; the INTENT-OS workflows and graph live in humanaios-ui/operations.",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:intent-os-universal-v2.html",
+      "source_revision": "@observed",
+      "uncertainty": "Integration with this platform not established."
+    },
+    {
+      "id": "xrepo-miner",
+      "section": "G",
+      "chain": "resources",
+      "kind": "assertion",
+      "ceiling": "BLUE",
+      "class": "OBSERVED_REMOTE",
+      "method": "proposed integration",
+      "text": "Resource Miner (broker, document_source_reflex, claim_state_machine, on_track_progress) is implemented in humanaios-ui/operations under humanaios-funding-pipeline/resource-miner/resource_miner/ (not at the repo root); no integration into humanaios observed. See mechanisms table.",
+      "source_repo": "humanaios-ui/operations",
+      "source_ref": "humanaios-ui/operations:humanaios-funding-pipeline/resource-miner",
+      "source_revision": "@ops",
+      "uncertainty": "Tree listing only; operations code was not executed. Whether it matches human capability to platform tasks is UNKNOWN."
+    },
+    {
+      "id": "xrepo-reflex",
+      "section": "G",
+      "chain": "resources",
+      "kind": "assertion",
+      "ceiling": "BLUE",
+      "class": "OBSERVED_REMOTE",
+      "method": "proposed integration",
+      "text": "On-Track Reflex, SCVC and AI-context tooling exist in humanaios-ui/operations with passing local tests (mixed hosted CI: SCVC witness workflow failing, observe workflow action_required); Signal Router has no code there (proposal, issue #641). None exist in humanaios (local absence), none are integrated.",
+      "source_repo": "humanaios-ui/operations",
+      "source_ref": "humanaios-ui/operations:.github/workflows/on-track-reflex-observe.yml",
+      "source_revision": "@ops",
+      "uncertainty": "Read-only inspection; patterns are reused as design references only, not wired in."
+    },
+    {
+      "id": "xrepo-observatory",
+      "section": "G",
+      "chain": "resources",
+      "kind": "assertion",
+      "ceiling": "BLUE",
+      "class": "OBSERVED_REMOTE",
+      "method": "synthetic demonstration",
+      "text": "Operations Observatory E0 (docs/OPERATIONS_OBSERVATORY_E0.md) is an existing read-only browser projection of humanaios, operations and lasting-light-ai issues/PRs; this dashboard follows its authority-NONE, UNKNOWN-not-zero and STALE conventions without duplicating it.",
+      "source_repo": "humanaios-ui/operations",
+      "source_ref": "humanaios-ui/operations:docs/OPERATIONS_OBSERVATORY_E0.md",
+      "source_revision": "@ops",
+      "uncertainty": "Its draft/admission state was not verified here."
+    },
+    {
+      "id": "gap-router-graph-tm",
+      "section": "G",
+      "chain": "resources",
+      "kind": "assertion",
+      "ceiling": "GRAY",
+      "class": "ABSENCE_OBSERVED",
+      "method": "none",
+      "text": "Local absence in humanaios: Signal Router, Session Graph, Truth Maintenance and Resource Brokerage have 0 content matches at the observed revision. Cross-repository: operations holds a Session Graph seed (chat_graph/), a claim state machine and a Resource Miner broker; Signal Router is only proposed. Not integrated into humanaios.",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:(tree-wide content search)",
+      "source_revision": "@observed",
+      "uncertainty": "Docs naming these concepts elsewhere would not be found by this search. Do not assume integration."
+    },
+    {
+      "id": "gap-match-engine",
+      "section": "G",
+      "chain": "resources",
+      "kind": "assertion",
+      "ceiling": "AMBER",
+      "class": "ABSENCE_OBSERVED",
+      "method": "none",
+      "text": "No capability-to-requirement matcher between human workers and tasks in humanaios (local absence). operations has a resource-complementarity edge type POSSIBLE_CAPABILITY_MATCH_UNVERIFIED and a review-queue matcher, but no human-worker/task matcher was found by grep (not exhaustive; UNKNOWN).",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:agent/ apps/api/src",
+      "source_revision": "@observed",
+      "depends_on": [
+        "gap-human-model"
+      ],
+      "uncertainty": "Searched agent/, apps/api/src for match/skill/capability; other code not read."
+    },
+    {
+      "id": "census-doc",
+      "section": "F",
+      "chain": "findings",
+      "kind": "fact_value",
+      "bind": {
+        "literal": 976
+      },
+      "group": "tracked-file-count",
+      "ceiling": "BLUE",
+      "class": "DOCUMENTED",
+      "method": "none",
+      "text": "Document-intelligence census README reports 976 tracked paths, 0 inspected, pinned to commit ebe164d.",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:audits/document-intelligence/README.md",
+      "source_revision": "@observed",
+      "uncertainty": "Pinned to ebe164d; the count at that revision reproduces as 976 (see count-at-census-rev); the observed head differs by revision drift, not by a counting dispute."
+    },
+    {
+      "id": "count-tracked",
+      "section": "F",
+      "chain": "findings",
+      "kind": "fact_value",
+      "bind": {
+        "fact": "tracked_file_count"
+      },
+      "ceiling": "BLUE",
+      "class": "OBSERVED_REMOTE",
+      "method": "none",
+      "text": "git ls-tree -r --name-only at the observed revision lists 982 tracked paths (rule: tracked = ls-tree of the revision; ignored/untracked files excluded; compiled .pyc included).",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:(git ls-tree)",
+      "source_revision": "@observed",
+      "uncertainty": "Differs from the census 976 by exactly 6 added paths and 0 removed between ebe164d and the observed revision (see census-drift)."
+    },
+    {
+      "id": "ci-docctl",
+      "section": "E",
+      "chain": "tests",
+      "kind": "ci",
+      "bind": {
+        "workflow": ".github/workflows/document-control.yml",
+        "event": "push"
+      },
+      "ceiling": "GREEN",
+      "class": "OBSERVED_REMOTE",
+      "method": "operational verification",
+      "text": "document-control.yml push run at the observed head.",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:.github/workflows/document-control.yml",
+      "source_revision": "@observed",
+      "uncertainty": "Run named by file path indicates the workflow file did not load."
+    },
+    {
+      "id": "ci-diverg",
+      "section": "E",
+      "chain": "tests",
+      "kind": "ci",
+      "bind": {
+        "workflow": ".github/workflows/divergence-detect.yml",
+        "event": "push"
+      },
+      "ceiling": "GREEN",
+      "class": "OBSERVED_REMOTE",
+      "method": "operational verification",
+      "text": "divergence-detect.yml push run at the observed head.",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:.github/workflows/divergence-detect.yml",
+      "source_revision": "@observed",
+      "uncertainty": "No scheduled run at this head; its daily schedule appears not to execute."
+    },
+    {
+      "id": "ci-stateval",
+      "section": "E",
+      "chain": "tests",
+      "kind": "ci",
+      "bind": {
+        "workflow": ".github/workflows/state-validate.yml",
+        "event": "push"
+      },
+      "ceiling": "GREEN",
+      "class": "OBSERVED_REMOTE",
+      "method": "operational verification",
+      "text": "state-validate.yml push run at the observed head.",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:.github/workflows/state-validate.yml",
+      "source_revision": "@observed",
+      "uncertainty": "No scheduled run at this head."
+    },
+    {
+      "id": "ci-meshsync",
+      "section": "E",
+      "chain": "tests",
+      "kind": "ci",
+      "bind": {
+        "workflow": "Mesh-Sync-Batch — Decision Dispatch (CNS)",
+        "event": "schedule"
+      },
+      "ceiling": "GREEN",
+      "class": "OBSERVED_REMOTE",
+      "method": "operational verification",
+      "text": "Mesh-Sync-Batch scheduled runs at the observed head (workflow has a DRY_RUN safety lock).",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:.github/workflows/mesh-sync-batch.yml",
+      "source_revision": "@observed",
+      "uncertainty": "Scope: the dry-run dispatch job only. Does not test platform code."
+    },
+    {
+      "id": "ci-bridge-sec",
+      "section": "E",
+      "chain": "tests",
+      "kind": "ci",
+      "bind": {
+        "workflow": "API Bridge Sandbox Security Regression"
+      },
+      "ceiling": "GREEN",
+      "class": "NOT_RUN",
+      "method": "operational verification",
+      "text": "API Bridge Sandbox Security Regression at the observed head.",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:.github/workflows/api-bridge-security-regression.yml",
+      "source_revision": "@observed",
+      "depends_on": [
+        "res-bridge"
+      ],
+      "uncertainty": "Workflow triggers only on pull_request/workflow_dispatch; no run exists for the main head. A pass on an old PR head would not count."
+    },
+    {
+      "id": "ci-witness",
+      "section": "E",
+      "chain": "tests",
+      "kind": "ci",
+      "bind": {
+        "workflow": "Synthetic Offline Witness Qualification"
+      },
+      "ceiling": "GREEN",
+      "class": "NOT_RUN",
+      "method": "synthetic demonstration",
+      "text": "Synthetic Offline Witness Qualification at the observed head.",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:.github/workflows/offline-witness-sandbox.yml",
+      "source_revision": "@observed",
+      "uncertainty": "Workflow is registered in GitHub but its file is absent from the main tree."
+    },
+    {
+      "id": "merged-124",
+      "section": "E",
+      "chain": "implementation",
+      "kind": "merged_base",
+      "bind": {
+        "pr": 124
+      },
+      "ceiling": "GREEN",
+      "class": "OBSERVED_REMOTE",
+      "method": "synthetic demonstration",
+      "text": "PR #124 (synthetic offline witness pilot) is MERGED, but only into branch repair/api-bridge-fail-closed-20261022.",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios#124",
+      "source_revision": "@observed",
+      "uncertainty": "Base repair/api-bridge-fail-closed-20261022 (tip 5f6423e) is not an ancestor of main and is 7 commits ahead; #123 (base main) merged 06:20:30Z, #124 merged into the branch 18 s later; no later PR carries it to main. tests/offline_witness_pilot is absent from main. Both facts preserved."
+    },
+    {
+      "id": "review-open",
+      "section": "H",
+      "chain": "findings",
+      "kind": "review",
+      "bind": {
+        "scope": "open_prs"
+      },
+      "ceiling": "GREEN",
+      "class": "OBSERVED_REMOTE",
+      "method": "operational verification",
+      "text": "Unresolved review threads on open PRs.",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:open PRs",
+      "source_revision": "@observed",
+      "uncertainty": "Threads observed on dependency-bump PRs only; first 100 threads per PR read."
+    },
+    {
+      "id": "issue-122",
+      "section": "H",
+      "chain": "findings",
+      "kind": "assertion",
+      "ceiling": "AMBER",
+      "class": "OBSERVED_REMOTE",
+      "method": "operational verification",
+      "text": "Issue #122 (open, needs-scope): red-team follow-up 2026-10-22 gives C1 INCONCLUSIVE, C2 applicability unconfirmed; exposure and incidents UNVERIFIED; scope block not confirmed.",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios#122",
+      "source_revision": "issue-open-observed",
+      "uncertainty": "Canonical spec lives in humanaios-ui/operations#974 (not read in full)."
+    },
+    {
+      "id": "wf-invalid",
+      "section": "H",
+      "chain": "findings",
+      "kind": "assertion",
+      "ceiling": "RED",
+      "class": "OBSERVED_LOCAL",
+      "method": "operational verification",
+      "text": "actionlint v1.7.7 reports 3 workflow files as not parseable YAML at the observed revision; root causes: document-control.yml line 17 (Python import at column 0 inside a run block), divergence-detect.yml line 362 and state-validate.yml line 223 (markdown text at column 0 inside a heredoc).",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:.github/workflows/",
+      "source_revision": "@observed",
+      "depends_on": [
+        "ci-docctl",
+        "ci-diverg",
+        "ci-stateval"
+      ],
+      "uncertainty": "Root causes verified by actionlint at the observed head; not fixed (out of scope for this PR). Last touching commits 581cf28, 2d0a1ce, 56095a1."
+    },
+    {
+      "id": "match-delivery",
+      "section": "I",
+      "chain": "tasks",
+      "kind": "measure",
+      "bind": {
+        "key": "human_task_matches_completed"
+      },
+      "ceiling": "GREEN",
+      "class": "NOT_MEASURED",
+      "method": "operational verification",
+      "text": "Human-task matches completed through the platform.",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios#57",
+      "source_revision": "@observed",
+      "depends_on": [
+        "gap-match-engine"
+      ],
+      "uncertainty": "No record found in evidence. UNKNOWN, not zero."
+    },
+    {
+      "id": "workload-human",
+      "section": "I",
+      "chain": "tasks",
+      "kind": "measure",
+      "bind": {
+        "key": "human_workload_hours"
+      },
+      "ceiling": "GREEN",
+      "class": "NOT_MEASURED",
+      "method": "operational verification",
+      "text": "Human-required workload and resource utility.",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:(none)",
+      "source_revision": "@observed",
+      "uncertainty": "No workload instrumentation found. UNKNOWN."
+    },
+    {
+      "id": "indep-verif",
+      "section": "K",
+      "chain": "outcomes",
+      "kind": "measure",
+      "bind": {
+        "key": "independent_verification"
+      },
+      "ceiling": "GREEN",
+      "class": "NOT_MEASURED",
+      "method": "operational verification",
+      "text": "Independent verification of platform behavior.",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios#122",
+      "source_revision": "@observed",
+      "depends_on": [
+        "issue-122"
+      ],
+      "uncertainty": "Issue #122 is INCONCLUSIVE; no independent PASS recorded."
+    },
+    {
+      "id": "human-accept",
+      "section": "K",
+      "chain": "outcomes",
+      "kind": "measure",
+      "bind": {
+        "key": "human_acceptance"
+      },
+      "ceiling": "GREEN",
+      "class": "NOT_MEASURED",
+      "method": "operational verification",
+      "text": "Human acceptance of a platform release.",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:(none)",
+      "source_revision": "@observed",
+      "uncertainty": "No acceptance record observed. UNKNOWN."
+    },
+    {
+      "id": "authz-deploy",
+      "section": "K",
+      "chain": "outcomes",
+      "kind": "authorization",
+      "bind": {
+        "key": "deployment",
+        "require": "GRANTED"
+      },
+      "ceiling": "GREEN",
+      "class": "ABSENCE_OBSERVED",
+      "method": "none",
+      "text": "Authorization to deploy.",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:(none)",
+      "source_revision": "@observed",
+      "uncertainty": "No grant observed. A visualization is not an authorization."
+    },
+    {
+      "id": "authz-readme",
+      "section": "K",
+      "chain": "outcomes",
+      "kind": "authorization",
+      "bind": {
+        "key": "readme_publication",
+        "require": "GRANTED"
+      },
+      "ceiling": "GREEN",
+      "class": "ABSENCE_OBSERVED",
+      "method": "none",
+      "text": "Authorization to show this graphic in the public README (public/private boundary review).",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:README.md",
+      "source_revision": "@observed",
+      "uncertainty": "Not requested or granted. README untouched."
+    },
+    {
+      "id": "authz-automation",
+      "section": "K",
+      "chain": "outcomes",
+      "kind": "authorization",
+      "bind": {
+        "key": "observatory_automation",
+        "require": "GRANTED"
+      },
+      "ceiling": "GREEN",
+      "class": "ABSENCE_OBSERVED",
+      "method": "none",
+      "text": "Authorization to enable the observatory-update workflow (variable, schedule, publish).",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:.github/workflows/observatory-update.yml",
+      "source_revision": "@observed",
+      "uncertainty": "Workflow ships disabled; enabling is a human decision."
+    },
+    {
+      "id": "outcome-human",
+      "section": "F",
+      "chain": "outcomes",
+      "kind": "measure",
+      "bind": {
+        "key": "verified_human_outcomes"
+      },
+      "ceiling": "GREEN",
+      "class": "NOT_MEASURED",
+      "method": "operational verification",
+      "text": "Verified human outcomes (actual human benefit).",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:(none)",
+      "source_revision": "@observed",
+      "depends_on": [
+        "match-delivery",
+        "human-accept"
+      ],
+      "uncertainty": "No outcome record exists in evidence. UNKNOWN."
+    },
+    {
+      "id": "outcome-net",
+      "section": "F",
+      "chain": "outcomes",
+      "kind": "measure",
+      "bind": {
+        "key": "net_resource_benefit"
+      },
+      "ceiling": "GREEN",
+      "class": "NOT_MEASURED",
+      "method": "operational verification",
+      "text": "Net resource benefit.",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:RESOURCE_MEASUREMENT_CONTRACT.md",
+      "source_revision": "@observed",
+      "depends_on": [
+        "outcome-human"
+      ],
+      "uncertainty": "Contract documents exist; no measured net value found. UNKNOWN."
+    },
+    {
+      "id": "count-at-census-rev",
+      "section": "F",
+      "chain": "findings",
+      "kind": "fact_value",
+      "bind": {
+        "fact": "tracked_count_at.ebe164d2d2170c154a7710d97c4590dbddf31f70.count"
+      },
+      "group": "census-pinned-count",
+      "ceiling": "BLUE",
+      "class": "OBSERVED_REMOTE",
+      "method": "none",
+      "text": "git ls-tree at the census revision ebe164d lists tracked paths (same counting rule).",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:(git ls-tree ebe164d)",
+      "source_revision": "ebe164d2d2170c154a7710d97c4590dbddf31f70",
+      "uncertainty": "Reproduces the census number; compatible with the census claim."
+    },
+    {
+      "id": "census-drift",
+      "section": "F",
+      "chain": "findings",
+      "kind": "fact_value",
+      "bind": {
+        "fact": "tracked_count_at.ebe164d2d2170c154a7710d97c4590dbddf31f70.added_to_observed"
+      },
+      "ceiling": "BLUE",
+      "class": "OBSERVED_REMOTE",
+      "method": "none",
+      "text": "Paths added between the census revision and the observed revision (removed: 0).",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:(git ls-tree ebe164d vs observed)",
+      "source_revision": "@observed",
+      "depends_on": [
+        "count-tracked"
+      ],
+      "uncertainty": "Revision drift explains the count difference; not a defect."
+    },
+    {
+      "id": "ci-checks-head",
+      "section": "E",
+      "chain": "tests",
+      "kind": "checks",
+      "bind": {},
+      "ceiling": "GREEN",
+      "class": "OBSERVED_REMOTE",
+      "method": "operational verification",
+      "text": "Check runs at the observed head, each judged by its own head_sha.",
+      "source_repo": "humanaios-ui/humanaios",
+      "source_ref": "humanaios-ui/humanaios:check-runs at the observed head",
+      "source_revision": "@observed",
+      "uncertainty": "Check-run listing is capped; a check whose own head_sha differs is STALE, never copied from the PR head."
+    }
   ],
   "ladder": [
-    {"level": "Implemented", "claims": ["res-api", "res-taskservice", "res-bridge", "res-gates"]},
-    {"level": "Locally tested", "claims": ["test-bridge-local", "test-gates-local", "test-agent-local"]},
-    {"level": "Hosted CI tested", "claims": ["ci-bridge-sec", "ci-docctl", "ci-diverg", "ci-stateval", "ci-meshsync"]},
-    {"level": "Independently verified", "claims": ["indep-verif"]},
-    {"level": "Human accepted", "claims": ["human-accept"]},
-    {"level": "Authorized for deployment", "claims": ["authz-deploy"]},
-    {"level": "Actual human benefit", "claims": ["outcome-human"]},
-    {"level": "Net resource benefit", "claims": ["outcome-net"]}
+    {
+      "level": "Implemented",
+      "claims": [
+        "res-api",
+        "res-taskservice",
+        "res-bridge",
+        "res-gates"
+      ]
+    },
+    {
+      "level": "Locally tested",
+      "claims": [
+        "test-bridge-local",
+        "test-gates-local",
+        "test-agent-local"
+      ]
+    },
+    {
+      "level": "Hosted CI tested",
+      "claims": [
+        "ci-bridge-sec",
+        "ci-docctl",
+        "ci-diverg",
+        "ci-stateval",
+        "ci-meshsync"
+      ]
+    },
+    {
+      "level": "Independently verified",
+      "claims": [
+        "indep-verif"
+      ]
+    },
+    {
+      "level": "Human accepted",
+      "claims": [
+        "human-accept"
+      ]
+    },
+    {
+      "level": "Authorized for deployment",
+      "claims": [
+        "authz-deploy"
+      ]
+    },
+    {
+      "level": "Actual human benefit",
+      "claims": [
+        "outcome-human"
+      ]
+    },
+    {
+      "level": "Net resource benefit",
+      "claims": [
+        "outcome-net"
+      ]
+    }
   ],
   "timeline": [
-    {"date": "2026-08-08", "ref": "issue #57", "label": "Brokerage phase-1 plan", "claim": "intent-brokerage"},
-    {"date": "2026-10-05", "ref": "PR #101", "label": "System stance merged"},
-    {"date": "2026-10-20", "ref": "PR #116", "label": "Doc census merged", "claim": "census-doc"},
-    {"date": "2026-10-27", "ref": "PR #123", "label": "API bridge fail-closed", "claim": "res-bridge"},
-    {"date": "2026-10-27", "ref": "PR #124", "label": "Witness pilot (non-main base)", "claim": "merged-124"},
-    {"date": "2026-11-02", "ref": "PR #126", "label": "Evaluator docs stubbed"},
-    {"date": "2026-12-03", "ref": "PR #133", "label": "Latest main commit (dep bump)"}
+    {
+      "date": "2026-08-08",
+      "ref": "issue #57",
+      "label": "Brokerage phase-1 plan",
+      "claim": "intent-brokerage"
+    },
+    {
+      "date": "2026-10-05",
+      "ref": "PR #101",
+      "label": "System stance merged"
+    },
+    {
+      "date": "2026-10-20",
+      "ref": "PR #116",
+      "label": "Doc census merged",
+      "claim": "census-doc"
+    },
+    {
+      "date": "2026-10-27",
+      "ref": "PR #123",
+      "label": "API bridge fail-closed",
+      "claim": "res-bridge"
+    },
+    {
+      "date": "2026-10-27",
+      "ref": "PR #124",
+      "label": "Witness pilot (non-main base)",
+      "claim": "merged-124"
+    },
+    {
+      "date": "2026-11-02",
+      "ref": "PR #126",
+      "label": "Evaluator docs stubbed"
+    },
+    {
+      "date": "2026-12-03",
+      "ref": "PR #133",
+      "label": "Latest main commit (dep bump)"
+    }
   ],
   "graph": {
     "nodes": [
-      {"id": "intent", "label": "Intent / plan docs", "col": 0, "row": 0, "claim": "intent-readme"},
-      {"id": "api", "label": "NestJS API (agents, auth)", "col": 1, "row": 0, "claim": "res-api"},
-      {"id": "task", "label": "Task service + queue", "col": 1, "row": 1, "claim": "res-taskservice"},
-      {"id": "bridge", "label": "API bridge (fail-closed)", "col": 1, "row": 2, "claim": "res-bridge"},
-      {"id": "gates", "label": "Resource/readiness gates", "col": 2, "row": 1, "claim": "res-gates"},
-      {"id": "schema", "label": "Supabase governance schema", "col": 2, "row": 0, "claim": "res-schema"},
-      {"id": "human", "label": "Human worker model + matcher", "col": 2, "row": 2, "claim": "gap-match-engine"},
-      {"id": "miner", "label": "Resource Miner (operations)", "col": 3, "row": 0, "claim": "xrepo-miner"},
-      {"id": "reflex", "label": "On-Track Reflex / Witness (ops)", "col": 3, "row": 1, "claim": "xrepo-reflex"},
-      {"id": "outcome", "label": "Verified human outcome", "col": 3, "row": 2, "claim": "outcome-human"}
+      {
+        "id": "intent",
+        "label": "Intent / plan docs",
+        "col": 0,
+        "row": 0,
+        "claim": "intent-readme"
+      },
+      {
+        "id": "api",
+        "label": "NestJS API (agents, auth)",
+        "col": 1,
+        "row": 0,
+        "claim": "res-api"
+      },
+      {
+        "id": "task",
+        "label": "Task service + queue",
+        "col": 1,
+        "row": 1,
+        "claim": "res-taskservice"
+      },
+      {
+        "id": "bridge",
+        "label": "API bridge (fail-closed)",
+        "col": 1,
+        "row": 2,
+        "claim": "res-bridge"
+      },
+      {
+        "id": "gates",
+        "label": "Resource/readiness gates",
+        "col": 2,
+        "row": 1,
+        "claim": "res-gates"
+      },
+      {
+        "id": "schema",
+        "label": "Supabase governance schema",
+        "col": 2,
+        "row": 0,
+        "claim": "res-schema"
+      },
+      {
+        "id": "human",
+        "label": "Human worker model + matcher",
+        "col": 2,
+        "row": 2,
+        "claim": "gap-match-engine"
+      },
+      {
+        "id": "miner",
+        "label": "Resource Miner (operations)",
+        "col": 3,
+        "row": 0,
+        "claim": "xrepo-miner"
+      },
+      {
+        "id": "reflex",
+        "label": "On-Track Reflex / Witness (ops)",
+        "col": 3,
+        "row": 1,
+        "claim": "xrepo-reflex"
+      },
+      {
+        "id": "outcome",
+        "label": "Verified human outcome",
+        "col": 3,
+        "row": 2,
+        "claim": "outcome-human"
+      }
     ],
     "edges": [
-      {"from": "intent", "to": "api", "relation": "documented intent", "basis": "OBSERVED", "claim": "intent-readme"},
-      {"from": "api", "to": "task", "relation": "agent tasks", "basis": "PROPOSED"},
-      {"from": "task", "to": "bridge", "relation": "bridge ingestion", "basis": "PROPOSED"},
-      {"from": "bridge", "to": "gates", "relation": "gate checks", "basis": "PROPOSED"},
-      {"from": "api", "to": "schema", "relation": "persistence", "basis": "PROPOSED"},
-      {"from": "task", "to": "human", "relation": "needs human match", "basis": "PROPOSED"},
-      {"from": "miner", "to": "human", "relation": "capability source", "basis": "PROPOSED"},
-      {"from": "reflex", "to": "outcome", "relation": "outcome witness", "basis": "PROPOSED"},
-      {"from": "human", "to": "outcome", "relation": "delivery", "basis": "PROPOSED"},
-      {"from": "schema", "to": "reflex", "relation": "witness snapshots", "basis": "OBSERVED", "claim": "res-schema"}
+      {
+        "from": "intent",
+        "to": "api",
+        "relation": "documented intent",
+        "basis": "OBSERVED",
+        "claim": "intent-readme"
+      },
+      {
+        "from": "api",
+        "to": "task",
+        "relation": "agent tasks",
+        "basis": "PROPOSED"
+      },
+      {
+        "from": "task",
+        "to": "bridge",
+        "relation": "bridge ingestion",
+        "basis": "PROPOSED"
+      },
+      {
+        "from": "bridge",
+        "to": "gates",
+        "relation": "gate checks",
+        "basis": "PROPOSED"
+      },
+      {
+        "from": "api",
+        "to": "schema",
+        "relation": "persistence",
+        "basis": "PROPOSED"
+      },
+      {
+        "from": "task",
+        "to": "human",
+        "relation": "needs human match",
+        "basis": "PROPOSED"
+      },
+      {
+        "from": "miner",
+        "to": "human",
+        "relation": "capability source",
+        "basis": "PROPOSED"
+      },
+      {
+        "from": "reflex",
+        "to": "outcome",
+        "relation": "outcome witness",
+        "basis": "PROPOSED"
+      },
+      {
+        "from": "human",
+        "to": "outcome",
+        "relation": "delivery",
+        "basis": "PROPOSED"
+      },
+      {
+        "from": "schema",
+        "to": "reflex",
+        "relation": "witness snapshots",
+        "basis": "OBSERVED",
+        "claim": "res-schema"
+      }
     ]
   },
   "matrix": [
-    {"requirement": "Intake human-deliverable tasks from agents", "resource": "agent/task_service.py (agent tasks only)", "claim": "res-taskservice", "gap_claim": "gap-human-model"},
-    {"requirement": "Know human capability / availability", "resource": "none in repo; Resource Miner in operations", "claim": "xrepo-miner", "gap_claim": "gap-human-model"},
-    {"requirement": "Match capability to requirement", "resource": "none found", "claim": "gap-match-engine", "gap_claim": "gap-match-engine"},
-    {"requirement": "Safe, durable intake bridge", "resource": "offline-integration/automation (PR #123)", "claim": "res-bridge", "gap_claim": "ci-bridge-sec"},
-    {"requirement": "Resource/readiness gating", "resource": "src/gates", "claim": "res-gates", "gap_claim": "test-gates-local"},
-    {"requirement": "Witness of delivered outcome", "resource": "operations Witness/SCVC; pilot not on main", "claim": "xrepo-reflex", "gap_claim": "merged-124"},
-    {"requirement": "Measure human workload & utility", "resource": "none found", "claim": "workload-human", "gap_claim": "workload-human"}
+    {
+      "requirement": "Intake human-deliverable tasks from agents",
+      "resource": "agent/task_service.py (agent tasks only)",
+      "claim": "res-taskservice",
+      "gap_claim": "gap-human-model"
+    },
+    {
+      "requirement": "Know human capability / availability",
+      "resource": "none in repo; Resource Miner in operations",
+      "claim": "xrepo-miner",
+      "gap_claim": "gap-human-model"
+    },
+    {
+      "requirement": "Match capability to requirement",
+      "resource": "none found",
+      "claim": "gap-match-engine",
+      "gap_claim": "gap-match-engine"
+    },
+    {
+      "requirement": "Safe, durable intake bridge",
+      "resource": "offline-integration/automation (PR #123)",
+      "claim": "res-bridge",
+      "gap_claim": "ci-bridge-sec"
+    },
+    {
+      "requirement": "Resource/readiness gating",
+      "resource": "src/gates",
+      "claim": "res-gates",
+      "gap_claim": "test-gates-local"
+    },
+    {
+      "requirement": "Witness of delivered outcome",
+      "resource": "operations Witness/SCVC; pilot not on main",
+      "claim": "xrepo-reflex",
+      "gap_claim": "merged-124"
+    },
+    {
+      "requirement": "Measure human workload & utility",
+      "resource": "none found",
+      "claim": "workload-human",
+      "gap_claim": "workload-human"
+    }
   ],
   "work_items": [
-    {"item": "Repair 3 unparseable workflow files", "actor": "AGENT_ACTIONABLE", "claim": "wf-invalid", "note": "human review and merge required"},
-    {"item": "Reconcile 5 failing gate integration tests", "actor": "AGENT_ACTIONABLE", "claim": "test-gates-local", "note": "human review required"},
-    {"item": "Confirm audit scope for #122", "actor": "HUMAN_REQUIRED", "claim": "issue-122", "note": "owner decision"},
-    {"item": "Decide fate of witness pilot not on main", "actor": "HUMAN_REQUIRED", "claim": "merged-124", "note": "owner decision"},
-    {"item": "Triage open dependency PRs / unresolved threads", "actor": "AGENT_ACTIONABLE", "claim": "review-open", "note": "human merge decision"},
-    {"item": "Define human worker/task model", "actor": "HUMAN_REQUIRED", "claim": "gap-human-model", "note": "product decision"},
-    {"item": "Consented human task trial + outcome observation", "actor": "HUMAN_REQUIRED", "claim": "outcome-human", "note": "only a human can confirm benefit"},
-    {"item": "Human workload and utility measurement", "actor": "UNKNOWN", "claim": "workload-human", "note": "split not established"}
+    {
+      "item": "Repair 3 unparseable workflow files",
+      "actor": "AGENT_ACTIONABLE",
+      "claim": "wf-invalid",
+      "note": "human review and merge required"
+    },
+    {
+      "item": "Reconcile 5 failing gate integration tests",
+      "actor": "AGENT_ACTIONABLE",
+      "claim": "test-gates-local",
+      "note": "human review required"
+    },
+    {
+      "item": "Confirm audit scope for #122",
+      "actor": "HUMAN_REQUIRED",
+      "claim": "issue-122",
+      "note": "owner decision"
+    },
+    {
+      "item": "Decide fate of witness pilot not on main",
+      "actor": "HUMAN_REQUIRED",
+      "claim": "merged-124",
+      "note": "owner decision"
+    },
+    {
+      "item": "Triage open dependency PRs / unresolved threads",
+      "actor": "AGENT_ACTIONABLE",
+      "claim": "review-open",
+      "note": "human merge decision"
+    },
+    {
+      "item": "Define human worker/task model",
+      "actor": "HUMAN_REQUIRED",
+      "claim": "gap-human-model",
+      "note": "product decision"
+    },
+    {
+      "item": "Consented human task trial + outcome observation",
+      "actor": "HUMAN_REQUIRED",
+      "claim": "outcome-human",
+      "note": "only a human can confirm benefit"
+    },
+    {
+      "item": "Human workload and utility measurement",
+      "actor": "UNKNOWN",
+      "claim": "workload-human",
+      "note": "split not established"
+    }
   ],
   "critical_path": [
-    {"step": "1. Restore hosted CI signal (repair 3 workflow files)", "claim": "wf-invalid"},
-    {"step": "2. Run security regression at the exact head", "claim": "ci-bridge-sec"},
-    {"step": "3. Settle #122 scope; independent review", "claim": "indep-verif"},
-    {"step": "4. Define human worker/task model and matcher", "claim": "gap-match-engine"},
-    {"step": "5. One consented human task, observed end to end", "claim": "match-delivery"},
-    {"step": "6. Record verified outcome, then reconsider next action", "claim": "outcome-human"}
+    {
+      "step": "1. Restore hosted CI signal (repair 3 workflow files)",
+      "claim": "wf-invalid"
+    },
+    {
+      "step": "2. Run security regression at the exact head",
+      "claim": "ci-bridge-sec"
+    },
+    {
+      "step": "3. Settle #122 scope; independent review",
+      "claim": "indep-verif"
+    },
+    {
+      "step": "4. Define human worker/task model and matcher",
+      "claim": "gap-match-engine"
+    },
+    {
+      "step": "5. One consented human task, observed end to end",
+      "claim": "match-delivery"
+    },
+    {
+      "step": "6. Record verified outcome, then reconsider next action",
+      "claim": "outcome-human"
+    }
   ],
   "findings": [
-    {"id": "F1", "claim": "wf-invalid", "priority": 1, "text": "3 workflow files unparseable; push runs failed; their schedules do not execute."},
-    {"id": "F2", "claim": "test-gates-local", "priority": 2, "text": "Local gates integration tests fail (see measure)."},
-    {"id": "F3", "claim": "merged-124", "priority": 3, "text": "Merged PR #124 content is not on main; workflow registered without file."},
-    {"id": "F4", "claim": "issue-122", "priority": 4, "text": "Bridge audit INCONCLUSIVE; scope unconfirmed."},
-    {"id": "F5", "claim": "gap-human-model", "priority": 5, "text": "No human worker/task/matching model found."},
-    {"id": "F6", "claim": "review-open", "priority": 6, "text": "Unresolved threads on dependency PRs."},
-    {"id": "F7", "claim": "res-auth-issue", "priority": 7, "text": "Auth DI issue doc unreconciled (self-dated Feb 2026)."},
-    {"id": "F8", "claim": "count-tracked", "priority": 8, "text": "Tracked-file count differs from census README (conflict preserved)."}
-  ]
+    {
+      "id": "F1",
+      "claim": "wf-invalid",
+      "priority": 1,
+      "text": "3 workflow files unparseable (document-control.yml:17, divergence-detect.yml:362, state-validate.yml:223: column-0 text inside run blocks); push runs failed; not fixed."
+    },
+    {
+      "id": "F2",
+      "claim": "test-gates-local",
+      "priority": 2,
+      "text": "5 gate tests fail deterministically (3 missing ResourceGuard budget arg, 1 NameError, 1 PASS-vs-MARGINAL): test/API drift, not environmental; not fixed."
+    },
+    {
+      "id": "F3",
+      "claim": "merged-124",
+      "priority": 3,
+      "text": "PR #124 merged only into repair/api-bridge-fail-closed-20261022; that base has not reached main; workflow registered without file."
+    },
+    {
+      "id": "F4",
+      "claim": "issue-122",
+      "priority": 4,
+      "text": "Bridge audit INCONCLUSIVE; scope unconfirmed."
+    },
+    {
+      "id": "F5",
+      "claim": "gap-human-model",
+      "priority": 5,
+      "text": "No human worker/task/matching model found."
+    },
+    {
+      "id": "F6",
+      "claim": "review-open",
+      "priority": 6,
+      "text": "Unresolved threads on dependency PRs."
+    },
+    {
+      "id": "F7",
+      "claim": "res-auth-issue",
+      "priority": 7,
+      "text": "Auth DI issue doc unreconciled (self-dated Feb 2026)."
+    },
+    {
+      "id": "F8",
+      "claim": "count-tracked",
+      "priority": 8,
+      "text": "Census 976 (at ebe164d) vs 982 observed: reconciled as +6 paths, 0 removed (revision drift); counting rule recorded."
+    }
+  ],
+  "census_revisions": [
+    "ebe164d2d2170c154a7710d97c4590dbddf31f70"
+  ],
+  "mechanisms": [
+    {
+      "name": "AI context generator + schema",
+      "label": "native implementation (operations)",
+      "path": "tools/ai_context_generator_v0_1.py; schemas/ai_context_v1.schema.json",
+      "touch": "62171a3c323a",
+      "size": "693+292 lines",
+      "maturity": "v0.1; tests passed locally (jsonschema needed)",
+      "integration": "NOT integrated in humanaios",
+      "local": "ABSENT in humanaios",
+      "cross": "PRESENT in operations"
+    },
+    {
+      "name": "Session Graph (chat_graph/)",
+      "label": "synthetic demonstration (seed)",
+      "path": "chat_graph/ (7 files)",
+      "touch": "fa4363259d8b",
+      "size": "build_longitudinal_graph.py 258 lines",
+      "maturity": "seed; receipt-based hydration; no tests found; issue #677 open",
+      "integration": "NOT integrated in humanaios",
+      "local": "ABSENT in humanaios",
+      "cross": "PRESENT in operations"
+    },
+    {
+      "name": "Document source reflex",
+      "label": "native implementation (operations)",
+      "path": "humanaios-funding-pipeline/resource-miner/resource_miner/document_source_reflex.py",
+      "touch": "a530ca9a1b36",
+      "size": "529 lines",
+      "maturity": "tests passed locally (91 across 4 miner suites)",
+      "integration": "NOT integrated in humanaios",
+      "local": "ABSENT in humanaios",
+      "cross": "PRESENT in operations"
+    },
+    {
+      "name": "Claim state machine (truth-maintenance-like)",
+      "label": "native implementation (operations)",
+      "path": "humanaios-funding-pipeline/resource-miner/resource_miner/claim_state_machine.py",
+      "touch": "fb9b11c13503",
+      "size": "622 lines",
+      "maturity": "tests passed locally; full Truth Maintenance scope UNKNOWN",
+      "integration": "NOT integrated in humanaios",
+      "local": "ABSENT in humanaios",
+      "cross": "PRESENT in operations"
+    },
+    {
+      "name": "On-Track progress / Reflex",
+      "label": "native implementation; hosted CI mixed",
+      "path": "humanaios-funding-pipeline/resource-miner/resource_miner/on_track_progress.py",
+      "touch": "286bac0bccd0",
+      "size": "185 lines",
+      "maturity": "v0.1, unsigned non-authorizing receipt; execution workflow success, observe workflow action_required (PR runs); issue #928 open",
+      "integration": "NOT integrated in humanaios",
+      "local": "ABSENT in humanaios",
+      "cross": "PRESENT in operations"
+    },
+    {
+      "name": "SCVC state continuity verification",
+      "label": "native implementation; hosted CI failing",
+      "path": "tools/state_continuity_verification_v0_1.py",
+      "touch": "24b440ed1e54",
+      "size": "236 lines",
+      "maturity": "tests passed locally (48 with ai_context); scvc-milestone-witness.yml last run failure (2026-10-24)",
+      "integration": "NOT integrated in humanaios",
+      "local": "ABSENT in humanaios",
+      "cross": "PRESENT in operations"
+    },
+    {
+      "name": "Resource Miner broker / resource utility",
+      "label": "native implementation (operations)",
+      "path": "humanaios-funding-pipeline/resource-miner/resource_miner/broker.py",
+      "touch": "147c4c5f6c95",
+      "size": "668 lines",
+      "maturity": "edge type POSSIBLE_CAPABILITY_MATCH_UNVERIFIED only; not a human-worker/task matcher",
+      "integration": "NOT integrated in humanaios",
+      "local": "ABSENT in humanaios",
+      "cross": "PRESENT in operations (scope: funding/review queue)"
+    },
+    {
+      "name": "Signal Router",
+      "label": "proposed integration",
+      "path": "(no code; mention in docs/AI_CONTEXT_API_PATH_A.md; issue #641 open)",
+      "touch": "n/a",
+      "size": "n/a",
+      "maturity": "no implementation found by path/content grep",
+      "integration": "NOT integrated anywhere observed",
+      "local": "ABSENT in humanaios",
+      "cross": "ABSENT as code in operations (proposal only)"
+    },
+    {
+      "name": "Human-worker / task matching",
+      "label": "proposed integration",
+      "path": "(none found)",
+      "touch": "n/a",
+      "size": "n/a",
+      "maturity": "grep of operations found no matcher between human workers and platform tasks; search not exhaustive",
+      "integration": "none",
+      "local": "ABSENT in humanaios",
+      "cross": "NOT FOUND in operations (UNKNOWN beyond grep)"
+    }
+  ],
+  "mechanisms_note": "All operations paths read at operations revision cb46954c7b43fe91227552ffb536ccfdcd5a45f4 (public, read-only). Local tests were run by the observatory author in one session; they are not hosted-CI evidence. Existence in operations is not integration in humanaios."
 }

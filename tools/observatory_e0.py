@@ -18,11 +18,15 @@ import os
 import shutil
 import sys
 import time
+from datetime import datetime, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import observatory_boundary  # noqa: E402
 import observatory_status  # noqa: E402  (independent module, stdlib only)
 
-GENERATOR_VERSION = "observatory-e0-gen/1"
+GENERATOR_VERSION = "observatory-e0-gen/2"
+TTL_HOURS = observatory_status.DEFAULT_TTL_HOURS
+PUBLISH_GATE = "OBSERVATORY_PUBLISH_ENABLED"
 SNAPSHOT_DIR = "docs/observatory"
 SVG_NAME = "humanaios-execution-observatory.svg"
 MD_NAME = "SYSTEMS_ANALYSIS_REPORT.md"
@@ -67,6 +71,7 @@ KIND_TRIGGERS = {
     "static": {"new_commit"}, "fact_value": {"new_commit"},
     "ci": {"new_commit", "pr_head_changed", "ci_completed"},
     "review": {"pr_head_changed", "review_finding"},
+    "checks": {"new_commit", "pr_head_changed", "ci_completed"},
     "measure": {"experiment_result", "human_outcome_observed"},
     "authorization": {"authorization_changed"},
     "merged_base": {"new_commit", "pr_head_changed"},
@@ -118,27 +123,55 @@ def resolve_rev(rev, facts, claims_doc):
     return rev
 
 
+def _dotted(obj, path):
+    for part in path.split("."):
+        if not isinstance(obj, dict):
+            return None
+        obj = obj.get(part)
+    return obj
+
+
 def fact_slice(claim, facts):
     """The exact slice of facts a claim depends on; hashed to decide REUSE."""
     kind, bind = claim["kind"], claim.get("bind", {})
     if kind == "static":
         return {"present": facts.get("paths_present", {}).get(bind.get("path"))}
     if kind == "ci":
-        return [r for r in facts.get("ci_runs", []) if r.get("name") == bind.get("workflow")]
+        return [[r for r in facts.get("ci_runs", []) if r.get("name") == bind.get("workflow")], facts.get("coverage", {}).get("ci_runs")]
     if kind == "review":
-        return facts.get("open_prs")
+        return [facts.get("open_prs"), facts.get("coverage", {}).get("open_prs"), facts.get("coverage", {}).get("review_threads")]
+    if kind == "checks":
+        return [facts.get("observed_head_checks"), facts.get("pr_checks"), facts.get("coverage", {}).get("observed_head_check_runs")]
     if kind == "measure":
         return facts.get("measures", {}).get(bind.get("key"))
     if kind == "authorization":
         return facts.get("authorizations", {}).get(bind.get("key"))
     if kind == "fact_value":
-        return bind.get("literal", facts.get(bind.get("fact", "")))
+        return bind.get("literal", _dotted(facts, bind.get("fact", "")))
     if kind == "merged_base":
-        return facts.get("merged_to_non_default_base")
+        return [facts.get("merged_to_non_default_base"), facts.get("coverage", {}).get("merged_prs")]
     return None
 
 
+COVERAGE_NEEDS = {
+    "ci": ("ci_runs",), "review": ("open_prs", "review_threads"), "checks": ("observed_head_check_runs",),
+    "merged_base": ("merged_prs",),
+}
+
+
 def _eval_kind(claim, facts):
+    """Evaluate a claim, then cap it at AMBER when the collection it rests on is incomplete or unrecorded."""
+    status, summary, hold, value = _eval_kind_core(claim, facts)
+    need = COVERAGE_NEEDS.get(claim["kind"], ())
+    cov = facts.get("coverage") if isinstance(facts.get("coverage"), dict) else {}
+    partial = [n for n in need if not (isinstance(cov.get(n), dict) and cov[n].get("complete") is True)]
+    if partial and RANK[status] < RANK["AMBER"]:
+        status = "AMBER"
+        summary += " [PARTIAL: coverage incomplete or unrecorded for " + ",".join(partial) + "]"
+    return status, summary, hold, value
+
+
+def _eval_kind_core(claim, facts):
     """Return (status, summary, hold_reason, value) for the claim's own evidence."""
     kind, bind, ceiling = claim["kind"], claim.get("bind", {}), claim["ceiling"]
     sha = facts["observed_sha"]
@@ -169,13 +202,27 @@ def _eval_kind(claim, facts):
         prs = facts.get("open_prs")
         if not isinstance(prs, list):
             return "GRAY", "open PR threads not observed (UNKNOWN)", None, None
-        counts = [p.get("unresolved_threads") for p in prs if isinstance(p, dict)]
-        if any(c is None or not isinstance(c, int) for c in counts):
+        cur = [p.get("unresolved_threads") for p in prs if isinstance(p, dict)]
+        old = [p.get("outdated_unresolved_threads") for p in prs if isinstance(p, dict)]
+        if any(not isinstance(c, int) or isinstance(c, bool) for c in cur + old):
             return "GRAY", "thread count unknown for at least one open PR", None, None
-        total, n = sum(counts), sum(1 for c in counts if c > 0)
-        if total > 0:
-            return "AMBER", f"{total} unresolved thread(s) on {n} of {len(prs)} open PR(s)", None, total
-        return ceiling, f"0 unresolved threads across {len(prs)} open PR(s) (scope: observed threads only)", None, 0
+        total, outdated = sum(cur), sum(old)
+        n = sum(1 for a_, b_ in zip(cur, old) if a_ + b_ > 0)
+        if total + outdated > 0:
+            return "AMBER", f"{total} unresolved current + {outdated} unresolved outdated thread(s) on {n} of {len(prs)} open PR(s)", None, total + outdated
+        return ceiling, f"0 unresolved (0 outdated) threads across {len(prs)} open PR(s) (scope: observed threads only)", None, 0
+    if kind == "checks":
+        oc = facts.get("observed_head_checks")
+        if not isinstance(oc, dict):
+            return "GRAY", "check runs at the observed head not observed (UNKNOWN)", None, None
+        prc = [c for c in facts.get("pr_checks", []) if isinstance(c, dict)]
+        if oc.get("head_sha_mismatch") or any(c.get("head_sha_mismatch") for c in prc):
+            return "GRAY", "STALE: a check run's own head_sha differs from the head it was requested for", "stale-ci", None
+        if oc.get("failed"):
+            return "RED", f"{oc['failed']} of {oc.get('checks_inspected')} check run(s) at the observed head failed", None, None
+        if oc.get("checks_inspected") == 0:
+            return "GRAY", "no check runs at the observed head (UNKNOWN, not passing)", None, None
+        return ceiling, f"{oc.get('checks_inspected')} check run(s) at the observed head, none failed", None, None
     if kind == "measure":
         v = facts.get("measures", {}).get(bind.get("key"))
         if v is None:
@@ -202,7 +249,7 @@ def _eval_kind(claim, facts):
             return "AMBER", "grant recorded without reference; not promoted", None, state
         return "GRAY", f"no grant in evidence ({state})", None, state
     if kind == "fact_value":
-        val = bind["literal"] if "literal" in bind else facts.get(bind.get("fact", ""))
+        val = bind["literal"] if "literal" in bind else _dotted(facts, bind.get("fact", ""))
         if val is None:
             return "GRAY", "value unknown", None, None
         return ceiling, f"value {val}", None, val
@@ -291,19 +338,40 @@ def evaluate_claims(facts, claims_doc):
 
 # ---------------------------------------------------------------- freshness
 
-def compute_freshness(facts):
+def _parse(ts):
+    try:
+        return datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ")
+    except (TypeError, ValueError):
+        return None
+
+
+def compute_freshness(facts, now=None):
+    """FRESH needs: head recorded and unchanged, COMPLETE collection coverage, observation within TTL."""
     hc = facts.get("head_check")
     sha = facts.get("observed_sha")
+    base = {"ttl_hours": TTL_HOURS}
     if not sha or not isinstance(hc, dict) or not hc.get("current_head"):
-        return {"status": "UNKNOWN", "reason": "current default-branch head was not recorded"}
+        return dict(base, status="UNKNOWN", reason="current default-branch head was not recorded")
+    col = facts.get("collection")
+    if not isinstance(col, dict) or "status" not in col:
+        return dict(base, status="UNKNOWN", reason="collection coverage was not recorded")
     head = hc["current_head"]
-    if head == sha:
-        return {"status": "FRESH", "reason": "observed SHA equals the default-branch head at observation time"}
     changed = hc.get("changed_paths_since_observed")
-    if isinstance(changed, list) and changed and all(p in OWN_OUTPUT_PATHS for p in changed):
-        return {"status": "FRESH", "reason": "default branch advanced only by observatory output files"}
-    n = f"{len(changed)} path(s)" if isinstance(changed, list) else "an unknown number of paths"
-    return {"status": "STALE", "reason": f"default branch advanced to {head[:7]}; {n} changed since observed {sha[:7]}"}
+    own_only = isinstance(changed, list) and bool(changed) and all(p in OWN_OUTPUT_PATHS for p in changed)
+    if head != sha and not own_only:
+        n = f"{len(changed)} path(s)" if isinstance(changed, list) else "an unknown number of paths"
+        return dict(base, status="STALE", reason=f"default branch advanced to {head[:7]}; {n} changed since observed {sha[:7]}")
+    if col["status"] != "COMPLETE":
+        return dict(base, status="STALE", reason="collection PARTIAL: " + ",".join(col.get("reasons") or ["UNSPECIFIED"]))
+    if now is not None:
+        t_obs, t_now = _parse(facts.get("observed_at")), _parse(now)
+        if t_obs is None or t_now is None:
+            return dict(base, status="UNKNOWN", reason="observation time unreadable; TTL cannot be evaluated")
+        if t_now > t_obs + timedelta(hours=TTL_HOURS):
+            return dict(base, status="STALE", reason=f"observation older than TTL of {TTL_HOURS} h at generation")
+    if head == sha:
+        return dict(base, status="FRESH", reason="observed SHA equals the default-branch head; collection COMPLETE; within TTL")
+    return dict(base, status="FRESH", reason="default branch advanced only by observatory output files; collection COMPLETE; within TTL")
 
 
 # ---------------------------------------------------------------- event pipeline
@@ -363,8 +431,13 @@ def affected_claims(event_type, claims_doc):
     return ids
 
 
+VOLATILE_COLLECTION = ("started_at", "ended_at", "api_requests", "collection_seconds")
+
+
 def input_hash(facts, claims_doc):
     f = {k: v for k, v in facts.items() if k != "observed_at"}
+    if isinstance(f.get("collection"), dict):  # timings vary between identical observations
+        f["collection"] = {k: v for k, v in f["collection"].items() if k not in VOLATILE_COLLECTION}
     return sha256(canon({"facts": f, "claims": claims_doc, "gen": GENERATOR_VERSION}))
 
 
@@ -422,7 +495,7 @@ def section_claims(letter, claims_doc):
     return ordered
 
 
-def build_model(facts, claims_doc, prior_manifest, event_type, now_tokens=True):
+def build_model(facts, claims_doc, prior_manifest, event_type, now_tokens=True, now=None):
     results = evaluate_claims(facts, claims_doc)
     hashes = claim_slice_hashes(facts, claims_doc, results)
     affected = affected_claims(event_type or "reconcile", claims_doc)
@@ -444,7 +517,7 @@ def build_model(facts, claims_doc, prior_manifest, event_type, now_tokens=True):
             "value": r["value"], "slice_hash": hashes[c["id"]], "restricted": c["id"] in restricted,
         })
     public = [c for c in claims if not c["restricted"]]
-    fresh = compute_freshness(facts)
+    fresh = compute_freshness(facts, now)
     by = {c["id"]: c for c in claims}
     ladder = []
     for lv in claims_doc.get("ladder", []):
@@ -543,6 +616,16 @@ def build_manifest(model, input_h, key):
             "note": "Bound to the OBSERVED source revision; the commit that stores this file is intentionally not referenced.",
         },
         "freshness": model["freshness"],
+        "coverage_status": (facts.get("collection") or {}).get("status", "UNKNOWN"),
+        "coverage": facts.get("coverage", {}),
+        "collection": dict({k: v for k, v in (facts.get("collection") or {}).items() if k not in VOLATILE_COLLECTION},
+                           api_requests="@@API_REQUESTS@@", collection_seconds="@@COLLECTION_SECONDS@@"),
+        "revisions": {
+            "observed_source_sha": facts["observed_sha"],
+            "collector_revision": (facts.get("revisions") or {}).get("collector_revision", "UNKNOWN"),
+            "generated_output_revision": "UNASSIGNED_AT_GENERATION (the commit storing this file is deliberately not self-referenced)",
+            "current_repository_head": (facts.get("head_check") or {}).get("current_head", "UNKNOWN"),
+        },
         "volatile": {"generated_at": GEN_TOKEN, "generation_ms": MS_TOKEN},
         "input_hash": input_h, "idempotency_key": key, "content_hash": "",
         "event_type": model["event_type"], "disposition": model["disposition"],
@@ -588,7 +671,7 @@ def render_all(model, input_h, key):
     return svg, md, manifest
 
 
-def finalize(svg, md, manifest, observed_at, generated_at, generation_ms):
+def finalize(svg, md, manifest, observed_at, generated_at, generation_ms, collection=None):
     """Compute the volatility-excluded content hash, then substitute volatile values."""
     tok_manifest = json.dumps(manifest, indent=2, sort_keys=True) + "\n"
     content_hash = sha256(svg + "\x00" + md + "\x00" + tok_manifest)
@@ -597,7 +680,9 @@ def finalize(svg, md, manifest, observed_at, generated_at, generation_ms):
 
     def sub(text):
         return (text.replace(OBS_TOKEN, observed_at).replace(GEN_TOKEN, generated_at)
-                .replace(MS_TOKEN, str(generation_ms)))
+                .replace(MS_TOKEN, str(generation_ms))
+                .replace("@@API_REQUESTS@@", str((collection or {}).get("api_requests", "UNKNOWN")))
+                .replace("@@COLLECTION_SECONDS@@", str((collection or {}).get("collection_seconds", "UNKNOWN"))))
     return sub(svg), sub(md), sub(out_manifest), content_hash
 
 
@@ -625,8 +710,8 @@ def run_update(facts_path, claims_path, publish_dir, work_dir, event=None, now="
     if event is not None:
         event_type, err = validate_event(event)
         if err:
-            result.update(outcome="HELD", reason=err, failure_class="MALFORMED_EVENT")
-            observatory_status.write_status(publish_dir, work_dir, "HELD", "MALFORMED_EVENT", now, err)
+            result.update(outcome="HELD", reason="MALFORMED_EVENT", failure_class="MALFORMED_EVENT")
+            observatory_status.write_status(publish_dir, work_dir, "HELD", "MALFORMED_EVENT", now, "MALFORMED_EVENT")
             return result
         if event_type == "ignore":
             result.update(outcome="IGNORED", reason="pull_request action does not change a source head")
@@ -638,27 +723,34 @@ def run_update(facts_path, claims_path, publish_dir, work_dir, event=None, now="
     try:
         try:
             facts, claims_doc = load_json(facts_path), load_json(claims_path)
-        except (OSError, ValueError) as exc:
-            raise ObservatoryError("COLLECTION_ERROR", f"inputs unreadable: {exc}")
+        except (OSError, ValueError):
+            raise ObservatoryError("COLLECTION_ERROR", "inputs unreadable")
+        projected, dropped = observatory_boundary.project_facts(facts)
+        if dropped:
+            raise ObservatoryError("BOUNDARY_ERROR", f"{len(dropped)} fact field(s) outside the public allowlist")
+        facts = projected
         ih = input_hash(facts, claims_doc)
         key = sha256(f"{facts.get('observed_sha')}:{ih}")
         result["idempotency_key"] = key
         if isinstance(prior, dict) and prior.get("idempotency_key") == key:
             result.update(outcome="NOOP", reason="duplicate: source SHA + input hash already processed")
-            observatory_status.write_status(publish_dir, work_dir, "UNCHANGED", "NONE", now)
+            observatory_status.write_status(publish_dir, work_dir, "UNCHANGED", "NONE", now, observed_at=facts.get("observed_at"))
             return result
-        model = build_model(facts, claims_doc, prior, event_type)
+        model = build_model(facts, claims_doc, prior, event_type, now=now)
         validate_model(model)
         svg, md, manifest = render_all(model, ih, key)
         ms = generation_ms if generation_ms is not None else int((time.perf_counter() - t0) * 1000)
-        svg, md, mf, chash = finalize(svg, md, manifest, facts["observed_at"], now, ms)
+        svg, md, mf, chash = finalize(svg, md, manifest, facts["observed_at"], now, ms, facts.get("collection"))
+        for text in (svg, md, mf):
+            if observatory_boundary.scan_text(text):
+                raise ObservatoryError("BOUNDARY_ERROR", "generated output failed the public-boundary scan")
         result["regenerated"] = True
         result["content_hash"] = chash
         for name, text in ((SVG_NAME, svg), (MD_NAME, md), (MANIFEST_NAME, mf)):
             _write(os.path.join(work_dir, name), text)
         if isinstance(prior, dict) and prior.get("content_hash") == chash:
             result.update(outcome="UNCHANGED", reason="regenerated content identical (timestamps excluded); no commit needed")
-            observatory_status.write_status(publish_dir, work_dir, "UNCHANGED", "NONE", now)
+            observatory_status.write_status(publish_dir, work_dir, "UNCHANGED", "NONE", now, observed_at=facts.get("observed_at"))
             return result
         result.update(outcome="CHANGED", reason="content changed")
         if mode == "publish":
@@ -668,13 +760,14 @@ def run_update(facts_path, claims_path, publish_dir, work_dir, event=None, now="
                 shutil.copyfile(os.path.join(work_dir, name), tmp)
                 os.replace(tmp, os.path.join(publish_dir, name))
             result["published"] = True
-        observatory_status.write_status(publish_dir if mode == "publish" else publish_dir, publish_dir if mode == "publish" else work_dir,
-                                        "OK", "NONE", now)
+        observatory_status.write_status(publish_dir,
+                                        publish_dir if mode == "publish" else work_dir, "OK", "NONE", now,
+                                        observed_at=facts["observed_at"] if mode == "publish" else None)
         return result
     except ObservatoryError as exc:
-        fc, msg = exc.failure_class, str(exc)
+        fc, msg = exc.failure_class, exc.failure_class
     except Exception as exc:  # any generator failure must leave the last valid snapshot untouched
-        fc, msg = "GENERATION_ERROR", f"{type(exc).__name__}: {exc}"
+        fc, msg = "GENERATION_ERROR", f"GENERATION_ERROR:{type(exc).__name__}"  # exception text may echo source content
     result.update(outcome="FAILED", reason=msg, failure_class=fc)
     # Status is written by the independent module; it only reads the last published manifest.
     observatory_status.write_status(publish_dir, publish_dir if mode == "publish" else work_dir, "FAILED", fc, now, msg)
@@ -692,8 +785,8 @@ def main(argv=None):
     ap.add_argument("--mode", choices=["dry-run", "publish"], default="dry-run")
     ap.add_argument("--generation-ms", type=int, help="override recorded generation time (for reproducible snapshots)")
     args = ap.parse_args(argv)
-    if args.mode == "publish" and os.environ.get("OBSERVATORY_PUBLISH") != "true":
-        print("refusing to publish: OBSERVATORY_PUBLISH is not 'true' (dry-run is the default)", file=sys.stderr)
+    if args.mode == "publish" and os.environ.get(PUBLISH_GATE) != "true":
+        print("refusing to publish: OBSERVATORY_PUBLISH_ENABLED is not 'true' (dry-run is the default)", file=sys.stderr)
         return 2
     event = None
     if args.event_file:

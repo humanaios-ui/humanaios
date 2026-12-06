@@ -3,10 +3,15 @@ name: observatory-update
 # HumanAIOS Execution Observatory - update workflow. INACTIVE BY DEFAULT. Authority effect: NONE.
 # Prepared for independent review; see docs/observatory/README.md for the authorization steps.
 #
-# Gating: every job requires repository variable OBSERVATORY_ENABLED == 'true' (unset by default).
-# Manual dispatch is dry-run only. Publication / commit-back is NOT implemented in the active YAML.
-# It exists only as a commented block at the end of this file and needs separate write authorization.
-# No secrets are used. GITHUB_TOKEN is read-only. Output is an artifact, never a commit.
+# THREE INDEPENDENT gates (repository variables, all unset by default; setting one never enables another):
+#   1. OBSERVATORY_DRYRUN_ENABLED == 'true'  -> manual workflow_dispatch dry-run only.
+#   2. OBSERVATORY_EVENTS_ENABLED == 'true'  -> automatic event-driven refresh (still dry-run: artifact only).
+#   3. OBSERVATORY_PUBLISH_ENABLED == 'true' -> publication. NOT implemented in the active YAML: it is a commented
+#      job behind a human-approval environment at the end of this file and needs separate write authorization.
+# Trusted code: event runs check out the DEFAULT branch (never a PR head, no pull_request_target). A manual
+# dispatch checks out the dispatched ref, whose dispatcher already has write access. PR/issue content reaches
+# the collector only as API data.
+# No secrets. GITHUB_TOKEN is read-only. Output is an artifact, never a commit.
 
 on:
   workflow_dispatch:
@@ -45,7 +50,7 @@ on:
   pull_request_review:
     types: [submitted, dismissed]
   # schedule:   # REQUIRES EXPLICIT AUTHORIZATION - do not uncomment without a recorded human decision.
-  #   - cron: "17 5 * * 1"   # weekly reconciliation; the job gate below still applies
+  #   - cron: "17 5 * * 1"   # weekly reconciliation; the job gates below still apply
 
 permissions:
   contents: read
@@ -61,7 +66,8 @@ jobs:
   refresh:
     name: refresh (dry-run)
     if: >-
-      vars.OBSERVATORY_ENABLED == 'true' &&
+      ((github.event_name == 'workflow_dispatch' && vars.OBSERVATORY_DRYRUN_ENABLED == 'true') ||
+      (github.event_name != 'workflow_dispatch' && vars.OBSERVATORY_EVENTS_ENABLED == 'true')) &&
       github.actor != 'github-actions[bot]' &&
       !contains(github.event.head_commit.message, '[skip ci]') &&
       !contains(github.event.head_commit.message, '[skip observatory]')
@@ -77,11 +83,11 @@ jobs:
       outcome: ${{ steps.gen.outputs.outcome }}
       failure_class: ${{ steps.gen.outputs.failure_class }}
     steps:
-      - name: Check out default-branch revision
+      - name: Check out trusted collector code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
-          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.ref || github.event.repository.default_branch }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.sha || github.event.repository.default_branch }}
           persist-credentials: false
 
       - name: Set up Python
@@ -99,19 +105,9 @@ jobs:
           DISPATCH_TYPE: ${{ inputs.event_type }}
         run: |
           mkdir -p "$RUNNER_TEMP/obs"
-          python3 - <<'PY'
-          import json, os
-          name = os.environ["EVENT_NAME"]
-          if name == "workflow_dispatch" and os.environ.get("DISPATCH_TYPE", "reconcile") != "reconcile":
-              name = os.environ["DISPATCH_TYPE"]
-          ev = {"event_name": name, "action": os.environ.get("EVENT_ACTION", ""),
-                "actor": os.environ.get("EVENT_ACTOR", ""), "message": os.environ.get("EVENT_MESSAGE", ""),
-                "workflow_name": os.environ.get("EVENT_WORKFLOW", "")}
-          with open(os.path.join(os.environ["RUNNER_TEMP"], "obs", "event.json"), "w") as fh:
-              json.dump(ev, fh)
-          PY
+          python3 tools/observatory_ci.py event --out "$RUNNER_TEMP/obs/event.json"
 
-      - name: Collect facts (read-only)
+      - name: Collect facts (read-only, bounded, allowlist projection)
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 tools/observatory_e0_collect.py --repo "$GITHUB_REPOSITORY" --out "$RUNNER_TEMP/obs/facts.json"
@@ -123,7 +119,6 @@ jobs:
           python3 tools/observatory_e0.py --facts "$RUNNER_TEMP/obs/facts.json" --claims docs/observatory/claims.json \
             --publish-dir docs/observatory --work-dir "$RUNNER_TEMP/obs/out" --event-file "$RUNNER_TEMP/obs/event.json" \
             --mode dry-run > "$RUNNER_TEMP/obs/result.json"
-          code=$?
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
           try:
@@ -135,28 +130,37 @@ jobs:
           PY
           exit 0
 
-      - name: Upload dry-run artifact (never committed)
+      - name: Upload dry-run artifact (projected outputs only; never raw facts, never committed)
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: observatory-dry-run
-          path: ${{ runner.temp }}/obs/out
+          path: |
+            ${{ runner.temp }}/obs/out/humanaios-execution-observatory.svg
+            ${{ runner.temp }}/obs/out/SYSTEMS_ANALYSIS_REPORT.md
+            ${{ runner.temp }}/obs/out/evidence-manifest.json
+            ${{ runner.temp }}/obs/out/observatory-status.json
+            ${{ runner.temp }}/obs/out/observatory-status.svg
           if-no-files-found: ignore
           retention-days: 7
 
-  # Separate job: runs even when refresh fails or is cancelled, and does not need the generator.
+  # Separate job: runs even when refresh fails, is cancelled or is skipped; it does not need the generator.
   status:
     name: status indicator (dry-run)
     needs: refresh
-    if: always() && vars.OBSERVATORY_ENABLED == 'true' && github.actor != 'github-actions[bot]'
+    if: >-
+      always() &&
+      ((github.event_name == 'workflow_dispatch' && vars.OBSERVATORY_DRYRUN_ENABLED == 'true') ||
+      (github.event_name != 'workflow_dispatch' && vars.OBSERVATORY_EVENTS_ENABLED == 'true')) &&
+      github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: read
     steps:
-      - name: Check out default-branch revision
+      - name: Check out trusted code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          ref: ${{ github.event.repository.default_branch }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.sha || github.event.repository.default_branch }}
           persist-credentials: false
 
       - name: Write status indicator (stdlib only, last valid snapshot untouched)
@@ -165,11 +169,8 @@ jobs:
           REFRESH_OUTCOME: ${{ needs.refresh.outputs.outcome }}
           REFRESH_CLASS: ${{ needs.refresh.outputs.failure_class }}
         run: |
-          outcome=OK; cls=NONE
-          if [ "$REFRESH_RESULT" != "success" ]; then outcome=FAILED; cls=GENERATION_ERROR; fi
-          case "$REFRESH_OUTCOME" in FAILED|HELD) outcome="$REFRESH_OUTCOME"; cls="${REFRESH_CLASS:-UNKNOWN}";; UNCHANGED|NOOP) outcome=UNCHANGED;; esac
-          python3 tools/observatory_status.py --snapshot-dir docs/observatory --status-dir "$RUNNER_TEMP/status" \
-            --outcome "$outcome" --failure-class "$cls" --reason "refresh result: $REFRESH_RESULT" \
+          python3 tools/observatory_ci.py status --result "$REFRESH_RESULT" --gen-outcome "$REFRESH_OUTCOME" \
+            --gen-class "$REFRESH_CLASS" --snapshot-dir docs/observatory --status-dir "$RUNNER_TEMP/status" \
             --now "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
       - name: Upload status artifact (never committed)
@@ -180,14 +181,16 @@ jobs:
           retention-days: 7
 
 # PUBLISH / COMMIT-BACK - DISABLED, NOT PART OF THE ACTIVE WORKFLOW. REQUIRES EXPLICIT AUTHORIZATION.
-# Enabling needs a human to (1) review this block, (2) grant contents: write to one job, (3) set
-# OBSERVATORY_PUBLISH=true, and (4) confirm the public/private boundary review. Sketch only:
+# Enabling needs a human to (1) review this block and the public/private boundary, (2) create a GitHub
+# environment "observatory-publish" with required reviewers, (3) grant contents: write to this one job,
+# (4) set OBSERVATORY_PUBLISH_ENABLED=true. Independent of the dry-run and event gates. Sketch only:
 #
 #   publish:
 #     needs: refresh
-#     if: vars.OBSERVATORY_ENABLED == 'true' && vars.OBSERVATORY_PUBLISH == 'true' && github.event_name == 'push'
+#     environment: observatory-publish     # human approval gate
+#     if: vars.OBSERVATORY_PUBLISH_ENABLED == 'true' && github.event_name == 'push'
 #     permissions:
 #       contents: write
-#     steps: download artifact, run tools/observatory_e0.py --mode publish, commit only if `git diff --quiet`
-#            is false, with message "observatory: refresh snapshot [skip ci]". GITHUB_TOKEN pushes do not
-#            trigger new workflow runs; paths-ignore and the bot-actor guard remain as defense in depth.
+#     steps: download artifact, run tools/observatory_e0.py --mode publish (env OBSERVATORY_PUBLISH_ENABLED=true),
+#            commit only if `git diff --quiet` is false, with message "observatory: refresh snapshot [skip ci]".
+#            GITHUB_TOKEN pushes do not trigger new workflow runs; paths-ignore and the bot-actor guard remain.

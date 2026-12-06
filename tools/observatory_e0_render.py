@@ -9,6 +9,8 @@ import re
 OBS = "@@OBSERVED_AT@@"
 GEN = "@@GENERATED_AT@@"
 MS = "@@GENERATION_MS@@"
+API = "@@API_REQUESTS@@"
+CSEC = "@@COLLECTION_SECONDS@@"
 
 COL = {  # (stroke, fill, text)
     "GREEN": ("#1b6b34", "#e3f4e8", "#14532d"), "AMBER": ("#8a5300", "#fff4d6", "#5c3700"),
@@ -235,7 +237,7 @@ def build_panels(m):
             p.row_status(c, c["text"])
         ci = [c for c in claims if c["kind"] == "ci"]
         p.gap(8)
-        p.p(f"Exact-head runs recorded: {len(f.get('ci_runs', []))}; open PRs: {len(f.get('open_prs', []))} (all dependabot per source query); open issues: {len(f.get('open_issues', []))}.", 13, MUTED)
+        p.p(f"Exact-head runs recorded: {len(f.get('ci_runs', []))}; open PRs: {len(f.get('open_prs', []))} ({sum(1 for x in f.get('open_prs', []) if x.get('author_class') == 'bot')} bot-authored); open issues: {len(f.get('open_issues', []))}.", 13, MUTED)
         p.p("A CI claim is valid only when the run head_sha equals the observed SHA; anything else is STALE or UNKNOWN, never green.", 13, MUTED)
         return p
     P["E"] = pe
@@ -316,6 +318,35 @@ def build_panels(m):
         p.p("Order is a proposal for human decision; each step needs its own verification.", 13, MUTED)
         return p
     P["J"] = pj
+
+    def pcov(w):
+        p = Panel(w)
+        col = f.get("collection") or {}
+        p.p(f"Collection {col.get('status', 'UNKNOWN')}; {API} API requests; reasons: {', '.join(col.get('reasons') or []) or 'none'}.", 13, MUTED)
+        for name, cv in sorted((f.get("coverage") or {}).items()):
+            st = "GREEN" if cv.get("complete") else "AMBER"
+            p.y += 8
+            p.parts.append(chip(st, 0, p.y + 14, " COMPLETE" if cv.get("complete") else " PARTIAL"))
+            p.parts.append(text(170, p.y + 14, f"{name}: {cv.get('inspected')} of {cv.get('total_available')} (omitted {cv.get('omitted')}, inaccessible {cv.get('inaccessible')}, cap {cv.get('cap')})", 13, "400", INK))
+            p.y += 16
+        if not f.get("coverage"):
+            p.p("Coverage not recorded: UNKNOWN.", 14)
+        return p
+    P["COV"] = pcov
+
+    def pmech(w):
+        p = Panel(w)
+        for mech in cd.get("mechanisms", []):
+            absent = "NOT FOUND" in mech["cross"] or "ABSENT as code" in mech["cross"]
+            p.y += 8
+            p.parts.append(chip("GRAY" if absent else "BLUE", 0, p.y + 14, " NOT FOUND" if absent else " EXISTS ELSEWHERE"))
+            svg, p.y = para(f"{mech['name']} - {mech['label']}", 0, p.y + 16, w, 14, INK, "600")
+            p.parts.append(svg)
+            svg, p.y = para(f"{mech['path']} @ operations cb46954 (last touch {mech['touch']}, {mech['size']}). {mech['maturity']}. {mech['local']}; {mech['cross']}; {mech['integration']}.", 0, p.y, w, 12, MUTED)
+            p.parts.append(svg)
+        p.p(cd.get("mechanisms_note", ""), 12, MUTED)
+        return p
+    P["MECH"] = pmech
 
     def ploop(w):
         p = Panel(w)
@@ -403,6 +434,7 @@ PANEL_TITLES = {
     "LOOP": "Loop: observe, match, perform, verify, update", "HOOK": "Hook table: events that stale claims",
     "REC": "Recompute / reuse / HOLD", "K": "K  Evidence limitations and overall disposition",
     "L": "L  Primary recommendation",
+    "COV": "Observation coverage (bounded collection)", "MECH": "Mechanisms: local absence vs cross-repository availability",
 }
 
 
@@ -438,18 +470,22 @@ def render_svg(m, key):
     body, y = [], 0
     # A header
     fr = m["freshness"]
+    rv = dict(f.get("revisions") or {}, observed_source_sha=f["observed_sha"])
+    col = f.get("collection") or {}
     fst = {"FRESH": "GREEN", "STALE": "AMBER", "UNKNOWN": "GRAY"}[fr["status"]]
-    head = [f'<rect x="0" y="0" width="{W}" height="190" fill="#102a43"/>',
+    head = [f'<rect x="0" y="0" width="{W}" height="236" fill="#102a43"/>',
             text(M, 62, "HumanAIOS - Execution Observatory", 44, "700", "#ffffff"),
             text(M, 98, "Repository systems analysis E0 - evidence-grounded projection of the ACTUAL state - authority effect: NONE", 20, "400", "#d9e2ec"),
             text(M, 132, f"A  Identity: {f['repo']} ({f['visibility']}), branch {f.get('default_branch')}. Source revision observed: {f['observed_sha']}", 18, "400", "#ffffff"),
-            text(M, 160, f"Observed {OBS}   Generated {GEN}   Generator {m['claims_doc'].get('schema', '')} / observatory-e0-gen/1   Idempotency key {key[:16]}", 16, "400", "#d9e2ec"),
+            text(M, 160, f"Observed {OBS}   Generated {GEN}   Generator {m['claims_doc'].get('schema', '')} / observatory-e0-gen/2   Idempotency key {key[:16]}", 16, "400", "#d9e2ec"),
+            text(M, 190, f"Revisions - observed source {rv['observed_source_sha'][:12]} | collector {str(rv.get('collector_revision', 'UNKNOWN'))[:12]} | generated output UNASSIGNED (not self-referenced) | current repository head {str(rv.get('current_head', 'UNKNOWN'))[:12]}", 16, "400", "#d9e2ec"),
+            text(M, 214, f"Collection {col.get('status', 'UNKNOWN')} | API requests {API} | TTL {fr.get('ttl_hours')} h from observation | status indicator is separate (observatory-status.svg)", 16, "400", "#d9e2ec"),
             f'<rect x="{W-640}" y="30" width="600" height="130" rx="10" fill="#ffffff" stroke="{COL[fst][0]}" stroke-width="4"' + (' stroke-dasharray="10 5"' if fr["status"] != "FRESH" else "") + "/>",
             icon(fst, W - 604, 62, 14), text(W - 580, 68, f"Freshness: {fr['status']}", 24, "700", COL[fst][2])]
     for k, ln in enumerate(wrap(fr["reason"], 560, 15)[:3]):
         head.append(text(W - 620, 98 + k * 20, ln, 15, "400", INK))
     body.append("".join(head))
-    y = 190 + 24
+    y = 236 + 24
     # legend
     leg = []
     x = M
@@ -507,6 +543,7 @@ def render_svg(m, key):
     place([("E", 1), ("F", 1), ("G", 1)])
     place([("H", 1), ("I", 1), ("J", 1)])
     place([("LOOP", 3)])
+    place([("COV", 1), ("MECH", 2)])
     place([("HOOK", 1), ("REC", 1), ("K", 1)])
     place([("L", 3)])
     foot = [text(M, y + 14, "Public-safe projection. Restricted/private evidence is withheld. Candidate README graphic only; boundary review required before publication. Merged PR is not a verified outcome; passing test is not release acceptance.", 15, "400", MUTED),
@@ -535,7 +572,11 @@ def render_markdown(m, key):
     a(f"- Repository: `{md(f['repo'])}` ({md(f['visibility'])}), default branch `{md(f.get('default_branch'))}`")
     a(f"- **Observed source revision:** `{f['observed_sha']}` (commit time {md(f.get('observed_commit_time'))})")
     a(f"- Observation timestamp: {OBS}; generation timestamp: {GEN}; generation time: {MS} ms")
-    a(f"- **Freshness: {fr['status']}** - {md(fr['reason'])}")
+    rv = f.get("revisions") or {}
+    col = f.get("collection") or {}
+    a(f"- **Four revisions:** observed source `{f['observed_sha']}`; collector `{md(rv.get('collector_revision', 'UNKNOWN'))}` (trusted code that ran); generated output revision UNASSIGNED at generation (the commit storing this file is not self-referenced); current repository head `{md(rv.get('current_head', 'UNKNOWN'))}` (re-read at end of collection)")
+    a(f"- **Freshness: {fr['status']}** - {md(fr['reason'])} (TTL {fr.get('ttl_hours')} h from the observation time)")
+    a(f"- Collection: **{md(col.get('status', 'UNKNOWN'))}**, {API} API requests, reasons: {md(', '.join(col.get('reasons') or []) or 'none')}")
     a(f"- Event type for this run: `{m['event_type']}`; idempotency key `{key}`")
     a(f"- Disposition: **{md(m['disposition'])}**\n")
     a("Status semantics: GREEN = demonstrated/verified within scope; AMBER = incomplete/conditional; RED = observed failure/blocker; GRAY = UNKNOWN/not run/deferred; BLUE = informational/proposed. Every status is also written as text.\n")
@@ -606,6 +647,16 @@ def render_markdown(m, key):
         c = by[s["claim"]]
         a(f"- {md(s['step'])} - current evidence: {c['status']}{md(label_of(c))}")
     a("")
+    a("## Observation coverage (bounded collection)\n")
+    a("| Collection | Total available | Inspected | Omitted | Inaccessible | Cap | Complete |\n|---|---|---|---|---|---|---|")
+    for name, cv in sorted((f.get("coverage") or {}).items()):
+        a(f"| {md(name)} | {cv.get('total_available')} | {cv.get('inspected')} | {cv.get('omitted')} | {cv.get('inaccessible')} | {cv.get('cap')} | {'YES' if cv.get('complete') else 'NO (PARTIAL)'} |")
+    a("\nUnresolved current and unresolved outdated review threads are counted separately per PR in the manifest claims; resolved threads are not counted as findings. Each check run is judged by its own head_sha, never by the PR head.\n")
+    a("## Mechanisms: local absence vs cross-repository availability\n")
+    a("| Mechanism | Label | Path (operations) | Last touch | Maturity | Local (humanaios) | Cross-repo | Integration |\n|---|---|---|---|---|---|---|---|")
+    for mech in cd.get("mechanisms", []):
+        a(f"| {md(mech['name'])} | {md(mech['label'])} | {md(mech['path'])} | {md(mech['touch'])} | {md(mech['maturity'])} | {md(mech['local'])} | {md(mech['cross'])} | {md(mech['integration'])} |")
+    a(f"\n{md(cd.get('mechanisms_note', ''))}\n")
     a("## Loop\n")
     a("Observe -> identify gap -> match resource -> perform work -> verify outcome -> update evidence -> reconsider next action -> (back to Observe).\n")
     a("Only the first two steps are performed by this tooling; matching, human work and outcome verification have no implemented path in this repo (UNKNOWN).\n")
@@ -637,9 +688,9 @@ def render_markdown(m, key):
     a("## Update mechanism (proposal; disabled by default)\n")
     a("See `docs/observatory/README.md` for commands, guards and the exact authorization steps. Summary:\n")
     a("- **Determination:** the repository has no Signal Router, Session Graph, Truth Maintenance or event bus; `operations` has an On-Track Reflex observer and a graph-freshness workflow, but they are scoped to that repository. GitHub Actions events already cover the needed triggers (push, pull_request, workflow_run, issues, review), so no new event system, database or monitoring service is added. Events with no native source (authorization change, resource availability, experiment result, human outcome) arrive via manual dispatch or periodic reconciliation.")
-    a("- `.github/workflows/observatory-update.yml` ships INACTIVE: jobs require repository variable `OBSERVATORY_ENABLED == 'true'` (unset), manual dispatch is dry-run only, `schedule:` is commented out, and publish/commit-back is a commented block.")
+    a("- `.github/workflows/observatory-update.yml` ships INACTIVE: three INDEPENDENT gates, all unset: `OBSERVATORY_DRYRUN_ENABLED` (manual dispatch dry-run), `OBSERVATORY_EVENTS_ENABLED` (automatic event refresh, dry-run artifact only), `OBSERVATORY_PUBLISH_ENABLED` (publication; commented job behind a human-approval environment). `schedule:` is commented out. Collector code is checked out from the default branch for events (dispatch uses the dispatched ref); PR head content is data only; no pull_request_target.")
     a("- Guards: own-output `paths-ignore`, bot-actor and skip-marker checks, concurrency group with cancel-in-progress, idempotency key (source SHA + input hash), unchanged-content no-commit check excluding timestamps, exact-head CI validity.")
-    a("- Failure handling: the last valid snapshot is left untouched; `observatory-status.json` and `observatory-status.svg` are written by a separate step that does not depend on the generator, showing last valid SHA, time, failure class and a text/shape STALE marker.\n")
+    a("- Failure handling: a failed, cancelled, skipped or unrecognised run can never leave a CURRENT indicator (CURRENT needs a successful run, FRESH snapshot, COMPLETE coverage and an unexpired TTL). The last valid snapshot is left untouched; `observatory-status.json` and `observatory-status.svg` are written by a separate step that does not depend on the generator, showing last valid SHA, time, failure class and a text/shape STALE marker.\n")
     a("### Proposed README snippet (NOT applied; README unchanged)\n")
     a("```markdown\n![HumanAIOS Execution Observatory](docs/observatory/humanaios-execution-observatory.svg)\n![Observatory freshness](docs/observatory/observatory-status.svg)\n```\n")
     a("Public/private boundary: the SVG is generated only from public-repository facts; a human must review before it is shown in the public README.\n")
@@ -664,6 +715,8 @@ def build_measure_rows(m):
         ("Contradictions preserved (conflict groups + merge-base conflicts)", m["n_conflict"] + sum(1 for c in m["public_claims"] if c["kind"] == "merged_base" and c["status"] != "GREEN")),
         ("Claims independently verified", "UNKNOWN (no independent review record)"),
         ("Generation time (this run)", f"{MS} ms"),
+        ("Collection time / API requests (this observation)", f"{CSEC} s / {API}"),
+        ("Collections complete / total", f"{sum(1 for v in (f.get('coverage') or {}).values() if v.get('complete'))} / {len(f.get('coverage') or {})}"),
         ("Human usefulness", "UNKNOWN (not measured)"),
         ("Dependencies introduced", "none beyond Python 3 stdlib (PyYAML optional for one test)"),
     ]
