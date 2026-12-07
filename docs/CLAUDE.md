@@ -154,3 +154,7 @@ Authority: Admiral (Carly R. Anderson) for all foundation decisions.
 **Last updated:** 2026-07-24  
 **Authority:** Carly R. Anderson (Admiral, empirica-foundation)  
 **Seat practitioner:** Claude (evaluator)
+
+## Evidence-bound agent prompt research
+
+The operator approved bounded research methods P01–P04 (reproduce, test discriminating power, reconcile documentation, reflect on instructions) and retrieval coverage experiments. See the [shared Operations guidance candidate](https://github.com/humanaios-ui/operations/blob/f67c9491c386549da0f3c8a4d64778ba2754a303/docs/AGENT_PROMPT_RESEARCH.md) and [Operations PR #1546](https://github.com/humanaios-ui/operations/pull/1546). This is research guidance pending reviewed delivery, not new authority or an automatic production prompt update. Missing retrieval is UNKNOWN; agent reflection proposes lessons, independent review tests them. Evaluator independence remains load-bearing; assess rather than fix the work under review. Do not alter the evaluator's engagement-intent mechanism or experimental instruments. Existing trusted instructions and governance take precedence.
