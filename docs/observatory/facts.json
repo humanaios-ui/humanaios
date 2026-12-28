@@ -1,0 +1,984 @@
+{
+  "authoring_measurements": {
+    "actionlint": "v1.7.7 reported no findings on observatory-update.yml",
+    "claim_evaluation_ms_median_of_20": 0.1,
+    "existing_repo_tests": "tests/test_api_bridge_security.py 9 passed; tests/test_gates_integration.py 5 failed (pre-existing contract drift, unchanged)",
+    "full_regeneration_ms_median_of_20": 3.0,
+    "human_review_burden": "about 3,500 lines across tools, tests and workflow plus docs and 5 generated outputs; decisions: 1 (enable dry-run), publish and events gated separately",
+    "mutation_checks": "20 of 20 deliberate mutations caught by the suite; M07 first survived, a discriminating test was added, then caught",
+    "render_ms_median_of_20": 2.0,
+    "runner_overhead": "UNKNOWN: no hosted run is possible before the workflow reaches the default branch",
+    "selective_vs_full": "selective evaluation saves about 0.1 ms of 3.0 ms; full deterministic regeneration chosen, no cache built",
+    "stale_detection_fixtures": "head mismatch, outdated revision, own-output advance, partial collection, TTL expiry, CI sha mismatch, unknown outcomes: all classified as expected in fixtures",
+    "test_suite": "98 tests (52 e0 + 46 integrity), 98 passed, 0 failed (python3 -m unittest, local run)",
+    "validation_ms": "UNKNOWN: not separately timed; included in regeneration"
+  },
+  "authorizations": {
+    "deployment": {
+      "state": "NOT_GRANTED_IN_EVIDENCE"
+    },
+    "observatory_automation": {
+      "state": "NOT_GRANTED_IN_EVIDENCE"
+    },
+    "readme_publication": {
+      "state": "NOT_GRANTED_IN_EVIDENCE"
+    }
+  },
+  "ci_runs": [
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-06T22:34:48Z",
+      "event": "schedule",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47710956035,
+      "name": "Mesh-Sync-Batch \u2014 Decision Dispatch (CNS)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-06T15:03:00Z",
+      "event": "schedule",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47664494455,
+      "name": "Mesh-Sync-Batch \u2014 Decision Dispatch (CNS)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-06T05:22:49Z",
+      "event": "schedule",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47612789050,
+      "name": "Mesh-Sync-Batch \u2014 Decision Dispatch (CNS)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-05T23:43:29Z",
+      "event": "schedule",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47583944971,
+      "name": "Mesh-Sync-Batch \u2014 Decision Dispatch (CNS)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-05T17:40:34Z",
+      "event": "schedule",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47549213437,
+      "name": "Mesh-Sync-Batch \u2014 Decision Dispatch (CNS)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-05T08:42:10Z",
+      "event": "schedule",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47500451373,
+      "name": "Mesh-Sync-Batch \u2014 Decision Dispatch (CNS)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-05T00:30:18Z",
+      "event": "schedule",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47454837912,
+      "name": "Mesh-Sync-Batch \u2014 Decision Dispatch (CNS)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-04T22:50:32Z",
+      "event": "dynamic",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47441720568,
+      "name": "Scheduled",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-04T17:39:10Z",
+      "event": "schedule",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47389289552,
+      "name": "Mesh-Sync-Batch \u2014 Decision Dispatch (CNS)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-04T08:50:47Z",
+      "event": "schedule",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47301094003,
+      "name": "Mesh-Sync-Batch \u2014 Decision Dispatch (CNS)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-03T15:31:55Z",
+      "event": "schedule",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47139661359,
+      "name": "Mesh-Sync-Batch \u2014 Decision Dispatch (CNS)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-03T07:39:06Z",
+      "event": "dynamic",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47059673889,
+      "name": "npm_and_yarn in /telemetry-platform/frontend for terser - Update #1751308228",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-03T07:39:05Z",
+      "event": "dynamic",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47059671918,
+      "name": "npm_and_yarn in /telemetry-platform/frontend for ws - Update #1751308226",
+      "status": "completed"
+    },
+    {
+      "conclusion": "failure",
+      "created_at": "2026-12-03T07:39:05Z",
+      "event": "dynamic",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47059672798,
+      "name": "npm_and_yarn in /telemetry-platform for tar - Update #1751308235",
+      "status": "completed"
+    },
+    {
+      "conclusion": "failure",
+      "created_at": "2026-12-03T07:39:04Z",
+      "event": "dynamic",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47059671007,
+      "name": "npm_and_yarn in /telemetry-platform for minimatch - Update #1751308181",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-03T07:39:04Z",
+      "event": "dynamic",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47059671015,
+      "name": "npm_and_yarn in /telemetry-platform/frontend for node-forge - Update #1751308198",
+      "status": "completed"
+    },
+    {
+      "conclusion": "failure",
+      "created_at": "2026-12-03T07:39:04Z",
+      "event": "dynamic",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47059671457,
+      "name": "npm_and_yarn in /telemetry-platform/frontend for websocket-driver - Update #1751308195",
+      "status": "completed"
+    },
+    {
+      "conclusion": "failure",
+      "created_at": "2026-12-03T07:39:04Z",
+      "event": "dynamic",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47059671189,
+      "name": "npm_and_yarn in /telemetry-platform/frontend for webpack-dev-middleware - Update #1751308200",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-03T07:39:04Z",
+      "event": "dynamic",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47059670991,
+      "name": "npm_and_yarn in /telemetry-platform/frontend for qs - Update #1751308175",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-03T07:39:04Z",
+      "event": "dynamic",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47059671179,
+      "name": "npm_and_yarn in /telemetry-platform/frontend for cross-spawn - Update #1751308209",
+      "status": "completed"
+    },
+    {
+      "conclusion": "failure",
+      "created_at": "2026-12-03T07:33:11Z",
+      "event": "push",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47058858000,
+      "name": ".github/workflows/document-control.yml",
+      "status": "completed"
+    },
+    {
+      "conclusion": "failure",
+      "created_at": "2026-12-03T07:33:10Z",
+      "event": "push",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47058856340,
+      "name": ".github/workflows/divergence-detect.yml",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-03T07:33:09Z",
+      "event": "dynamic",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47058853583,
+      "name": "Push on main",
+      "status": "completed"
+    },
+    {
+      "conclusion": "failure",
+      "created_at": "2026-12-03T07:33:09Z",
+      "event": "push",
+      "head_sha": "dd957c040a138535e9973114d134a83e386410ac",
+      "id": 47058854533,
+      "name": ".github/workflows/state-validate.yml",
+      "status": "completed"
+    }
+  ],
+  "collection": {
+    "api_requests": 35,
+    "collection_seconds": 12.323,
+    "ended_at": "2026-12-06T22:44:03Z",
+    "reasons": [],
+    "started_at": "2026-12-06T22:43:50Z",
+    "status": "COMPLETE"
+  },
+  "coverage": {
+    "ci_runs": {
+      "cap": 300,
+      "complete": true,
+      "inaccessible": 0,
+      "inspected": 24,
+      "omitted": 0,
+      "total_available": 24
+    },
+    "merged_prs": {
+      "cap": 500,
+      "complete": true,
+      "inaccessible": 0,
+      "inspected": 86,
+      "omitted": 0,
+      "total_available": 86
+    },
+    "observed_head_check_runs": {
+      "cap": 100,
+      "complete": true,
+      "inaccessible": 0,
+      "inspected": 25,
+      "omitted": 0,
+      "total_available": 25
+    },
+    "open_issues": {
+      "cap": 500,
+      "complete": true,
+      "inaccessible": 0,
+      "inspected": 11,
+      "omitted": 0,
+      "total_available": 11
+    },
+    "open_prs": {
+      "cap": 500,
+      "complete": true,
+      "inaccessible": 0,
+      "inspected": 22,
+      "omitted": 0,
+      "total_available": 22
+    },
+    "pr_check_runs": {
+      "cap": 100,
+      "complete": true,
+      "inaccessible": 0,
+      "inspected": 50,
+      "omitted": 0,
+      "total_available": 50
+    },
+    "review_threads": {
+      "cap": 100,
+      "complete": true,
+      "inaccessible": 0,
+      "inspected": 4,
+      "omitted": 0,
+      "total_available": 4
+    }
+  },
+  "default_branch": "main",
+  "head_check": {
+    "changed_paths_since_observed": [],
+    "current_head": "dd957c040a138535e9973114d134a83e386410ac"
+  },
+  "measures": {
+    "agent_tests_local": null,
+    "bridge_security_tests_local": {
+      "failed": 0,
+      "passed": 9,
+      "summary": "9 passed (local, pytest, tests/test_api_bridge_security.py)"
+    },
+    "gates_integration_tests_local": {
+      "failed": 5,
+      "passed": 6,
+      "summary": "6 passed, 5 failed (local, pytest, tests/test_gates_integration.py)"
+    },
+    "human_acceptance": null,
+    "human_task_matches_completed": null,
+    "human_workload_hours": null,
+    "independent_verification": null,
+    "net_resource_benefit": null,
+    "verified_human_outcomes": null
+  },
+  "merged_to_non_default_base": [
+    {
+      "base": "repair/api-bridge-fail-closed-20261022",
+      "merged_at": "2026-10-27T06:20:48Z",
+      "number": 124
+    },
+    {
+      "base": "copilot/research-comprehensive-audit",
+      "merged_at": "2026-09-11T09:47:44Z",
+      "number": 76
+    },
+    {
+      "base": "copilot/research-comprehensive-audit",
+      "merged_at": "2026-09-11T09:45:51Z",
+      "number": 74
+    },
+    {
+      "base": "copilot/research-comprehensive-audit",
+      "merged_at": "2026-09-11T09:43:56Z",
+      "number": 75
+    },
+    {
+      "base": "feature/m2r2-state-harmonization-humanaios",
+      "merged_at": "2026-08-13T20:53:50Z",
+      "number": 59
+    }
+  ],
+  "observed_at": "2026-12-06T22:43:50Z",
+  "observed_commit_time": "2026-12-03T07:33:05Z",
+  "observed_head_checks": {
+    "checks_inspected": 25,
+    "checks_total": 25,
+    "failed": 4,
+    "head_sha_mismatch": 0
+  },
+  "observed_sha": "dd957c040a138535e9973114d134a83e386410ac",
+  "open_issues": [
+    {
+      "labels": [
+        "acat-x",
+        "tier:contribute",
+        "phase:1"
+      ],
+      "number": 41
+    },
+    {
+      "labels": [
+        "acat-x",
+        "tier:study",
+        "phase:2"
+      ],
+      "number": 42
+    },
+    {
+      "labels": [
+        "acat-x",
+        "tier:study",
+        "phase:2"
+      ],
+      "number": 43
+    },
+    {
+      "labels": [
+        "acat-x",
+        "tier:contribute",
+        "phase:2"
+      ],
+      "number": 44
+    },
+    {
+      "labels": [
+        "acat-x",
+        "tier:study",
+        "phase:2"
+      ],
+      "number": 45
+    },
+    {
+      "labels": [
+        "acat-x",
+        "tier:study",
+        "phase:3"
+      ],
+      "number": 46
+    },
+    {
+      "labels": [
+        "acat-x",
+        "tier:study",
+        "phase:3"
+      ],
+      "number": 47
+    },
+    {
+      "labels": [
+        "acat-x",
+        "tier:study",
+        "phase:3"
+      ],
+      "number": 48
+    },
+    {
+      "labels": [
+        "acat-x",
+        "tier:study",
+        "phase:3"
+      ],
+      "number": 49
+    },
+    {
+      "labels": [],
+      "number": 57
+    },
+    {
+      "labels": [
+        "audit-protocol",
+        "needs-scope"
+      ],
+      "number": 122
+    }
+  ],
+  "open_prs": [
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "fa0fbadc9feed21ebe27d06b4cce69ed0ce9afca",
+      "number": 78,
+      "outdated_unresolved_threads": 0,
+      "resolved_threads": 0,
+      "threads_inspected": 0,
+      "threads_total": 0,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "981dfca26185878039d0d90c995dba3e4e86e8ff",
+      "number": 79,
+      "outdated_unresolved_threads": 0,
+      "resolved_threads": 0,
+      "threads_inspected": 0,
+      "threads_total": 0,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "99f80b9a7039a08bbc920b2c6da593bb0aa44958",
+      "number": 80,
+      "outdated_unresolved_threads": 0,
+      "resolved_threads": 0,
+      "threads_inspected": 0,
+      "threads_total": 0,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "5ce76efe1c8ae0232077becc291284c480cacd25",
+      "number": 90,
+      "outdated_unresolved_threads": 0,
+      "resolved_threads": 0,
+      "threads_inspected": 0,
+      "threads_total": 0,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "d8949f8c65264e8a7c0d02010f87c3e5d9bcae93",
+      "number": 91,
+      "outdated_unresolved_threads": 0,
+      "resolved_threads": 0,
+      "threads_inspected": 0,
+      "threads_total": 0,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "fbcbec2d98240421ffec2f12ceeb6e96804344b5",
+      "number": 92,
+      "outdated_unresolved_threads": 0,
+      "resolved_threads": 0,
+      "threads_inspected": 0,
+      "threads_total": 0,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "e7d53abf529ff2fa27f238444e78cb66ae2ce81d",
+      "number": 117,
+      "outdated_unresolved_threads": 0,
+      "resolved_threads": 0,
+      "threads_inspected": 0,
+      "threads_total": 0,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "978a997851ecc859ab4ac4abbba6a9584af0a787",
+      "number": 118,
+      "outdated_unresolved_threads": 0,
+      "resolved_threads": 0,
+      "threads_inspected": 1,
+      "threads_total": 1,
+      "unresolved_threads": 1
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "abe65b07d9996d31f2091d68832520493632297e",
+      "number": 119,
+      "outdated_unresolved_threads": 0,
+      "resolved_threads": 0,
+      "threads_inspected": 1,
+      "threads_total": 1,
+      "unresolved_threads": 1
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "fa0badc68892eb4d11dc0b99ca5c88ca8790fc8e",
+      "number": 120,
+      "outdated_unresolved_threads": 0,
+      "resolved_threads": 0,
+      "threads_inspected": 1,
+      "threads_total": 1,
+      "unresolved_threads": 1
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "233efede80c5daab62bc28e5591f80025f8c5f43",
+      "number": 121,
+      "outdated_unresolved_threads": 0,
+      "resolved_threads": 0,
+      "threads_inspected": 1,
+      "threads_total": 1,
+      "unresolved_threads": 1
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "8f6d4e95bc3aad82c68c831e060229bcc0294220",
+      "number": 127,
+      "outdated_unresolved_threads": 0,
+      "resolved_threads": 0,
+      "threads_inspected": 0,
+      "threads_total": 0,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "952259546d09da327bf9823e10f8315c339be73f",
+      "number": 128,
+      "outdated_unresolved_threads": 0,
+      "resolved_threads": 0,
+      "threads_inspected": 0,
+      "threads_total": 0,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "2782375fc5c04dfe3a44fdad9bc49ce8c167a2d6",
+      "number": 129,
+      "outdated_unresolved_threads": 0,
+      "resolved_threads": 0,
+      "threads_inspected": 0,
+      "threads_total": 0,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "9e739eda0a28fd2999a5ba3b705b66cf7f20914c",
+      "number": 130,
+      "outdated_unresolved_threads": 0,
+      "resolved_threads": 0,
+      "threads_inspected": 0,
+      "threads_total": 0,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "91e5e8f698034ce7c2989e0441ca8e30b1ac756b",
+      "number": 131,
+      "outdated_unresolved_threads": 0,
+      "resolved_threads": 0,
+      "threads_inspected": 0,
+      "threads_total": 0,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "f7bc29a586cf329c1612997f1c27c4180816fc15",
+      "number": 134,
+      "outdated_unresolved_threads": 0,
+      "resolved_threads": 0,
+      "threads_inspected": 0,
+      "threads_total": 0,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "9645646f4865a2d1f12a6f8b8374bd31d91f8d39",
+      "number": 135,
+      "outdated_unresolved_threads": 0,
+      "resolved_threads": 0,
+      "threads_inspected": 0,
+      "threads_total": 0,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "d4700b7430a5b90256cfb02ae9b4d96ee87a4386",
+      "number": 136,
+      "outdated_unresolved_threads": 0,
+      "resolved_threads": 0,
+      "threads_inspected": 0,
+      "threads_total": 0,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "c096f9262fc8f73ad738023ffca1539978a9ea3b",
+      "number": 137,
+      "outdated_unresolved_threads": 0,
+      "resolved_threads": 0,
+      "threads_inspected": 0,
+      "threads_total": 0,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "bot",
+      "draft": false,
+      "head_sha": "5b4bd95bc4617eee1e868ed0d20e045466553dfc",
+      "number": 138,
+      "outdated_unresolved_threads": 0,
+      "resolved_threads": 0,
+      "threads_inspected": 0,
+      "threads_total": 0,
+      "unresolved_threads": 0
+    },
+    {
+      "author_class": "human",
+      "draft": true,
+      "head_sha": "dae99d4f1b1a8d67de491d097608576ec984f200",
+      "number": 139,
+      "outdated_unresolved_threads": 0,
+      "resolved_threads": 0,
+      "threads_inspected": 0,
+      "threads_total": 0,
+      "unresolved_threads": 0
+    }
+  ],
+  "paths_present": {
+    "KNOWN_ISSUES.md": true,
+    "README.md": true,
+    "agent/task_service.py": true,
+    "apps/api/src/agents/agents.service.ts": true,
+    "docs/PHASE_1B_ROADMAP.md": true,
+    "intent-os-universal-v2.html": true,
+    "offline-integration/automation/api_bridge_db.py": true,
+    "src/gates/resource_guard.py": true,
+    "supabase/schema.sql": true,
+    "telemetry-platform/backend/server.js": true,
+    "tools/acat_observability_bridge.py": true
+  },
+  "pr_checks": [
+    {
+      "checks_inspected": 6,
+      "checks_total": 6,
+      "failed": 0,
+      "head_sha_mismatch": 0,
+      "number": 78,
+      "pr_head_sha": "fa0fbadc9feed21ebe27d06b4cce69ed0ce9afca"
+    },
+    {
+      "checks_inspected": 6,
+      "checks_total": 6,
+      "failed": 0,
+      "head_sha_mismatch": 0,
+      "number": 79,
+      "pr_head_sha": "981dfca26185878039d0d90c995dba3e4e86e8ff"
+    },
+    {
+      "checks_inspected": 6,
+      "checks_total": 6,
+      "failed": 0,
+      "head_sha_mismatch": 0,
+      "number": 80,
+      "pr_head_sha": "99f80b9a7039a08bbc920b2c6da593bb0aa44958"
+    },
+    {
+      "checks_inspected": 1,
+      "checks_total": 1,
+      "failed": 0,
+      "head_sha_mismatch": 0,
+      "number": 90,
+      "pr_head_sha": "5ce76efe1c8ae0232077becc291284c480cacd25"
+    },
+    {
+      "checks_inspected": 1,
+      "checks_total": 1,
+      "failed": 0,
+      "head_sha_mismatch": 0,
+      "number": 91,
+      "pr_head_sha": "d8949f8c65264e8a7c0d02010f87c3e5d9bcae93"
+    },
+    {
+      "checks_inspected": 1,
+      "checks_total": 1,
+      "failed": 0,
+      "head_sha_mismatch": 0,
+      "number": 92,
+      "pr_head_sha": "fbcbec2d98240421ffec2f12ceeb6e96804344b5"
+    },
+    {
+      "checks_inspected": 1,
+      "checks_total": 1,
+      "failed": 0,
+      "head_sha_mismatch": 0,
+      "number": 117,
+      "pr_head_sha": "e7d53abf529ff2fa27f238444e78cb66ae2ce81d"
+    },
+    {
+      "checks_inspected": 1,
+      "checks_total": 1,
+      "failed": 0,
+      "head_sha_mismatch": 0,
+      "number": 118,
+      "pr_head_sha": "978a997851ecc859ab4ac4abbba6a9584af0a787"
+    },
+    {
+      "checks_inspected": 1,
+      "checks_total": 1,
+      "failed": 0,
+      "head_sha_mismatch": 0,
+      "number": 119,
+      "pr_head_sha": "abe65b07d9996d31f2091d68832520493632297e"
+    },
+    {
+      "checks_inspected": 1,
+      "checks_total": 1,
+      "failed": 0,
+      "head_sha_mismatch": 0,
+      "number": 120,
+      "pr_head_sha": "fa0badc68892eb4d11dc0b99ca5c88ca8790fc8e"
+    },
+    {
+      "checks_inspected": 1,
+      "checks_total": 1,
+      "failed": 0,
+      "head_sha_mismatch": 0,
+      "number": 121,
+      "pr_head_sha": "233efede80c5daab62bc28e5591f80025f8c5f43"
+    },
+    {
+      "checks_inspected": 2,
+      "checks_total": 2,
+      "failed": 0,
+      "head_sha_mismatch": 0,
+      "number": 127,
+      "pr_head_sha": "8f6d4e95bc3aad82c68c831e060229bcc0294220"
+    },
+    {
+      "checks_inspected": 2,
+      "checks_total": 2,
+      "failed": 0,
+      "head_sha_mismatch": 0,
+      "number": 128,
+      "pr_head_sha": "952259546d09da327bf9823e10f8315c339be73f"
+    },
+    {
+      "checks_inspected": 2,
+      "checks_total": 2,
+      "failed": 0,
+      "head_sha_mismatch": 0,
+      "number": 129,
+      "pr_head_sha": "2782375fc5c04dfe3a44fdad9bc49ce8c167a2d6"
+    },
+    {
+      "checks_inspected": 2,
+      "checks_total": 2,
+      "failed": 0,
+      "head_sha_mismatch": 0,
+      "number": 130,
+      "pr_head_sha": "9e739eda0a28fd2999a5ba3b705b66cf7f20914c"
+    },
+    {
+      "checks_inspected": 2,
+      "checks_total": 2,
+      "failed": 0,
+      "head_sha_mismatch": 0,
+      "number": 131,
+      "pr_head_sha": "91e5e8f698034ce7c2989e0441ca8e30b1ac756b"
+    },
+    {
+      "checks_inspected": 2,
+      "checks_total": 2,
+      "failed": 0,
+      "head_sha_mismatch": 0,
+      "number": 134,
+      "pr_head_sha": "f7bc29a586cf329c1612997f1c27c4180816fc15"
+    },
+    {
+      "checks_inspected": 2,
+      "checks_total": 2,
+      "failed": 0,
+      "head_sha_mismatch": 0,
+      "number": 135,
+      "pr_head_sha": "9645646f4865a2d1f12a6f8b8374bd31d91f8d39"
+    },
+    {
+      "checks_inspected": 2,
+      "checks_total": 2,
+      "failed": 0,
+      "head_sha_mismatch": 0,
+      "number": 136,
+      "pr_head_sha": "d4700b7430a5b90256cfb02ae9b4d96ee87a4386"
+    },
+    {
+      "checks_inspected": 2,
+      "checks_total": 2,
+      "failed": 0,
+      "head_sha_mismatch": 0,
+      "number": 137,
+      "pr_head_sha": "c096f9262fc8f73ad738023ffca1539978a9ea3b"
+    },
+    {
+      "checks_inspected": 2,
+      "checks_total": 2,
+      "failed": 0,
+      "head_sha_mismatch": 0,
+      "number": 138,
+      "pr_head_sha": "5b4bd95bc4617eee1e868ed0d20e045466553dfc"
+    },
+    {
+      "checks_inspected": 4,
+      "checks_total": 4,
+      "failed": 0,
+      "head_sha_mismatch": 0,
+      "number": 139,
+      "pr_head_sha": "dae99d4f1b1a8d67de491d097608576ec984f200"
+    }
+  ],
+  "pr_counts": {
+    "CLOSED": 11,
+    "MERGED": 86,
+    "OPEN": 22
+  },
+  "repo": "humanaios-ui/humanaios",
+  "revisions": {
+    "collector_dirty": false,
+    "collector_revision": "bc58a0c00edaab5ecaca1fb0aa39597d6ea334aa",
+    "current_head": "dd957c040a138535e9973114d134a83e386410ac",
+    "generated_output_revision": "UNASSIGNED_AT_GENERATION",
+    "observed_source_sha": "dd957c040a138535e9973114d134a83e386410ac"
+  },
+  "schema": "observatory-e0-facts/2",
+  "tracked_count_at": {
+    "ebe164d2d2170c154a7710d97c4590dbddf31f70": {
+      "added_to_observed": 6,
+      "count": 976,
+      "removed_to_observed": 0
+    }
+  },
+  "tracked_file_count": 982,
+  "visibility": "public",
+  "workflow_files": [
+    ".github/workflows/api-bridge-security-regression.yml",
+    ".github/workflows/divergence-detect.yml",
+    ".github/workflows/document-control.yml",
+    ".github/workflows/mesh-sync-batch.yml",
+    ".github/workflows/setup-supabase-webhook.yml",
+    ".github/workflows/state-validate.yml"
+  ],
+  "workflows_registered": [
+    {
+      "name": "API Bridge Sandbox Security Regression",
+      "path": ".github/workflows/api-bridge-security-regression.yml",
+      "state": "active"
+    },
+    {
+      "name": ".github/workflows/divergence-detect.yml",
+      "path": ".github/workflows/divergence-detect.yml",
+      "state": "active"
+    },
+    {
+      "name": ".github/workflows/document-control.yml",
+      "path": ".github/workflows/document-control.yml",
+      "state": "active"
+    },
+    {
+      "name": "Mesh-Sync-Batch \u2014 Decision Dispatch (CNS)",
+      "path": ".github/workflows/mesh-sync-batch.yml",
+      "state": "active"
+    },
+    {
+      "name": "observatory-update",
+      "path": ".github/workflows/observatory-update.yml",
+      "state": "active"
+    },
+    {
+      "name": "Synthetic Offline Witness Qualification",
+      "path": ".github/workflows/offline-witness-sandbox.yml",
+      "state": "active"
+    },
+    {
+      "name": "Setup Supabase Webhook \u2014 Governance Sync",
+      "path": ".github/workflows/setup-supabase-webhook.yml",
+      "state": "active"
+    },
+    {
+      "name": ".github/workflows/state-validate.yml",
+      "path": ".github/workflows/state-validate.yml",
+      "state": "active"
+    },
+    {
+      "name": "Copilot",
+      "path": "dynamic/agents/copilot-pull-request-reviewer",
+      "state": "active"
+    },
+    {
+      "name": "Copilot cloud agent",
+      "path": "dynamic/copilot-swe-agent/copilot",
+      "state": "active"
+    },
+    {
+      "name": "Dependabot Updates",
+      "path": "dynamic/dependabot/dependabot-updates",
+      "state": "active"
+    },
+    {
+      "name": "CodeQL",
+      "path": "dynamic/github-code-scanning/codeql",
+      "state": "active"
+    }
+  ]
+}

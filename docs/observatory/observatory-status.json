@@ -1,0 +1,14 @@
+{
+  "authority_effect": "NONE",
+  "failure_class": "NONE",
+  "failure_reason": "",
+  "last_run_at": "2026-12-06T22:50:00Z",
+  "last_run_outcome": "OK",
+  "last_valid_observed_at": "2026-12-06T22:43:50Z",
+  "last_valid_source_sha": "dd957c040a138535e9973114d134a83e386410ac",
+  "note": "Snapshot files are never modified by this indicator. A static image cannot expire itself: treat it as STALE after valid_until. UNKNOWN means no valid snapshot or an unrecognised run result.",
+  "schema": "observatory-status/2",
+  "state": "CURRENT",
+  "ttl_hours": 24,
+  "valid_until": "2026-12-07T22:43:50Z"
+}
